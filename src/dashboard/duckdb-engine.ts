@@ -17,12 +17,13 @@
  */
 import * as duckdb from "@duckdb/duckdb-wasm";
 
-import mvpWasm from "@duckdb/duckdb-wasm/dist/duckdb-mvp.wasm?url";
-import mvpWorker from "@duckdb/duckdb-wasm/dist/duckdb-browser-mvp.worker.js?url";
-import ehWasm from "@duckdb/duckdb-wasm/dist/duckdb-eh.wasm?url";
-import ehWorker from "@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js?url";
+// Only the single-threaded "base" bundle: the "threads" one needs a
+// cross-origin-isolated page (COOP/COEP headers), which this app is not, and
+// shipping it would add another ~34 MB wasm to every build.
+import baseWasm from "@duckdb/duckdb-wasm/dist/duckdb-base.wasm?url";
+import baseWorker from "@duckdb/duckdb-wasm/dist/duckdb-browser-base.worker.js?url";
 
-import type { SemanticModel } from "@/dashboard/semantic-model";
+import { resolveTableUrl, type SemanticModel } from "@/dashboard/semantic-model";
 
 /**
  * One result row, column name to value.
@@ -39,6 +40,13 @@ export interface DuckDbEngine {
   query: (sql: string) => Promise<QueryRow[]>;
   /** Release the connection, worker and wasm instance. */
   close: () => Promise<void>;
+  /**
+   * The database and connection themselves, for Mosaic's `wasmConnector`, so
+   * the Mosaic renderer queries the same instance and the same registered views
+   * rather than booting a second one (which would also fetch its bundles from
+   * jsDelivr).
+   */
+  handles: () => { db: duckdb.AsyncDuckDB; connection: duckdb.AsyncDuckDBConnection };
 }
 
 let enginePromise: Promise<DuckDbEngine> | null = null;
@@ -60,8 +68,7 @@ export function ensureDuckDb(): Promise<DuckDbEngine> {
 
 async function initEngine(): Promise<DuckDbEngine> {
   const bundle = await duckdb.selectBundle({
-    mvp: { mainModule: mvpWasm, mainWorker: mvpWorker },
-    eh: { mainModule: ehWasm, mainWorker: ehWorker },
+    base: { mainModule: baseWasm, mainWorker: baseWorker },
   });
   if (!bundle.mainWorker) {
     throw new Error("DuckDB selected a bundle without a worker");
@@ -72,9 +79,14 @@ async function initEngine(): Promise<DuckDbEngine> {
   // buries the app's own warnings.
   const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
   await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+  // allowFullHTTPReads: a server that ignores Range headers (the dev config
+  // overlay middleware does) still works — DuckDB downloads the whole file
+  // instead of failing the read.
+  await db.open({ filesystem: { allowFullHTTPReads: true } });
   const connection = await db.connect();
 
   return {
+    handles: () => ({ db, connection }),
     query: async (sql) => {
       const result = await connection.query(sql);
       return result.toArray().map((row) => row.toJSON() as QueryRow);
@@ -100,7 +112,7 @@ export async function registerTables(
   model: SemanticModel,
 ): Promise<void> {
   for (const table of model.tables.values()) {
-    const url = table.url.replace(/'/g, "''");
+    const url = resolveTableUrl(table.url, document.baseURI).replace(/'/g, "''");
     await engine.query(
       `CREATE OR REPLACE VIEW "${table.name}" AS SELECT * FROM read_parquet('${url}')`,
     );

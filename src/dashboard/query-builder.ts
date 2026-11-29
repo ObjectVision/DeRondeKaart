@@ -49,12 +49,12 @@ export interface QueryPlan {
 const DIMENSION_ALIAS = "dimension";
 
 /** SQL identifier quoting. Doubling `"` is what DuckDB expects inside `"…"`. */
-function quoteIdent(name: string): string {
+export function quoteIdent(name: string): string {
   return `"${name.replace(/"/g, '""')}"`;
 }
 
 /** SQL string literal quoting. */
-function quoteLiteral(value: string): string {
+export function quoteLiteral(value: string): string {
   return `'${value.replace(/'/g, "''")}'`;
 }
 
@@ -162,7 +162,7 @@ function planJoins(
  * digits are prefixes of one another, in either direction. That is what makes a
  * gemeente code select its buurten and a buurt code select its gemeente.
  */
-function areaCondition(filter: AreaFilter): string | null {
+export function areaCondition(filter: AreaFilter): string | null {
   const column = `substr(CAST(${quoteIdent(filter.column)} AS VARCHAR), 3)`;
   const parts: string[] = [];
   for (const code of filter.codes) {

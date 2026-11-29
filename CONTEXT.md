@@ -197,13 +197,35 @@ cursors live. `docs/system-design-collaboration.md`.
 
 ## Dashboard
 
-**Standalone** dashboard — a card of charts and figures rendered over the map.
+**Standalone** dashboard — the map-less page at `?mode=dashboard`: charts, figures,
+tables and inputs over the semantic model's parquet tables. MapLibre is not loaded.
 **Complementary** dashboard — the mode where clicking areas puts them into
 comparison slots and "meer informatie" opens a panel over them. `map.json`'s
 `dashboard` selects `"off"`, `"standalone"`, `"complementary"` or `"both"`.
 
 **Semantic model** — the dashboard's tables, relationships, measures and
 dimensions, from `dashboard_semantic_model.json`. Queried through DuckDB-WASM.
+The only place that names the dashboard's parquet URLs.
+
+**Component document** — a `dashboard_standalone.json` with `components` and
+`layout`, rendered by Mosaic. Composed from config the way the map is: the
+**dashboard component** library is the counterpart of `layers.json`, the
+**layout** tree the counterpart of `navigation.json`. The older format, a flat
+**widget** grid (`widgets[]`), still renders through `resolve-widgets.ts`.
+
+**Dashboard component** — one entry of a component document's `components`, by
+id: a `statistic`, `chart`, `table`, `plot` (a Mosaic spec fragment), `input`
+or `text`. `src/dashboard/dashboard-spec.ts`.
+
+**Layout node** — a `row` (grid) or `section` (titled card) in a component
+document's `layout`, whose leaves reference dashboard components by id.
+
+**Selection** — a named cross-filter the components of one dashboard share
+(Mosaic's `Selection`). Inputs write to it; components with `filterBy` narrow
+to it. Written `"gebied"` in our keys and `"$gebied"` inside a plot spec.
+
+**Clause** — one source's contribution to a selection: a menu's choice, a
+brush, or the host's area selection fed in through `bridge`.
 
 ## Where the rest lives
 

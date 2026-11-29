@@ -324,3 +324,13 @@ export function withTableUrls(
   setCachedConfig(SEMANTIC_MODEL_FILE, next);
   return next;
 }
+
+/**
+ * A table URL as DuckDB must see it. DuckDB reads a relative path such as
+ * `/data/x.parquet` from its own virtual filesystem, not over HTTP, so a URL
+ * relative to the page — a parquet file shipped with the config — is resolved
+ * against the page first. Absolute URLs pass through unchanged.
+ */
+export function resolveTableUrl(url: string, base: string): string {
+  return new URL(url, base).href;
+}

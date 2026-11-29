@@ -1,0 +1,39 @@
+{
+  "tables": [
+    {
+      "name": "bevolking",
+      "url": "/data/mensen_bevolking_synthetisch.parquet",
+      "key": "bu_code",
+      "columns": [
+        { "name": "inwoners", "role": "measure", "label": "Inwoners", "format": "number" },
+        { "name": "leeftijdsgroep", "role": "dimension", "label": "Leeftijdsgroep" },
+        { "name": "jaar", "role": "dimension", "label": "Jaar" },
+        { "name": "gm_naam", "role": "dimension", "label": "Gemeente" },
+        { "name": "wk_naam", "role": "dimension", "label": "Wijk" },
+        { "name": "bu_naam", "role": "dimension", "label": "Buurt" }
+      ]
+    },
+    {
+      "name": "huishoudens",
+      "url": "/data/mensen_huishoudens_synthetisch.parquet",
+      "key": "bu_code",
+      "columns": [
+        { "name": "huishoudens", "role": "measure", "label": "Huishoudens", "format": "number" },
+        { "name": "categorie", "role": "dimension", "label": "Samenstelling" },
+        { "name": "jaar", "role": "dimension", "label": "Jaar" },
+        { "name": "gm_naam", "role": "dimension", "label": "Gemeente" },
+        { "name": "wk_naam", "role": "dimension", "label": "Wijk" },
+        { "name": "bu_naam", "role": "dimension", "label": "Buurt" }
+      ]
+    }
+  ],
+  "relationships": [],
+  "measures": [
+    { "id": "inwoners", "table": "bevolking", "expression": "inwoners", "aggregation": "sum", "label": "Inwoners", "format": "number" },
+    { "id": "huishoudens", "table": "huishoudens", "expression": "huishoudens", "aggregation": "sum", "label": "Huishoudens", "format": "number" }
+  ],
+  "dimensions": [
+    { "id": "leeftijdsgroep", "table": "bevolking", "column": "leeftijdsgroep", "label": "Leeftijdsgroep" },
+    { "id": "categorie", "table": "huishoudens", "column": "categorie", "label": "Samenstelling" }
+  ]
+}

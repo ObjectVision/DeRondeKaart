@@ -221,3 +221,5 @@ Both phases are implemented. Where the build departed from the plan above:
   in no static import and in no `modulepreload` in `index.html`.
 - **Not done:** the two DuckDB wasm bundles (39 MB + 35 MB) push `precompress-dist` from ~4s to
   ~134s per build; brotli q11 was left in place deliberately.
+  *(2026-11-29: since duckdb-wasm 1.33.1-dev114.0 only the `base` bundle (~34 MB) ships —
+  see `plans/dashboard-library-evaluation.md`, Implementation notes.)*

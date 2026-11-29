@@ -70,3 +70,24 @@ brotli/font work. Not worth every lint rule in the project.
 `vite-plugin-solid` (Babel) lowers the JSX and Vite's bundler transpiles the
 rest, and `typescript` is a devDependency. The
 constraint costs developers a faster typecheck and costs users nothing.
+
+## Mosaic and DuckDB-Wasm are pinned together
+
+`@uwdata/vgplot`, `@uwdata/mosaic-core`, `@uwdata/mosaic-spec` and `@uwdata/mosaic-sql` are
+pinned to one exact version (0.35.1), and `@duckdb/duckdb-wasm` to exactly the version
+`mosaic-core` pins (1.33.1-dev114.0).
+
+- **Why exact.** Mosaic is pre-1.0 and changes its API between minor versions. The
+  component documents (`dashboard_standalone.json`) embed Mosaic spec fragments, so a
+  Mosaic upgrade can break project config, not just code. `mosaic-core` depends on one
+  exact duckdb-wasm version. With a different one of ours, npm installs two copies and the
+  dashboard ships two DuckDB drivers.
+- **To upgrade.**
+  1. Bump all four `@uwdata/*` packages together.
+  2. Set `@duckdb/duckdb-wasm` to the version `npm view @uwdata/mosaic-core@<v> dependencies`
+     names, and check that `npm ls @duckdb/duckdb-wasm` shows it once, deduped.
+  3. Check that the bundle file names imported in `src/dashboard/duckdb-engine.ts` still
+     exist. dev114 renamed mvp/eh to `base`/`threads`, and a stale `?url` import fails the
+     build.
+  4. Open the woonzorglimburg_ontwikkel "Mensen" example under `npm run build && npm run
+     preview`.

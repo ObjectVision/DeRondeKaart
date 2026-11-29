@@ -45,6 +45,7 @@ The formats the map can read.
 |---|---|---|
 | `d3-shape` ^3.2 | `pie` (donut) |  |
 | `d3-scale` ^4.0 | `scaleLinear`, `scaleBand` (bar), `scalePoint` (line) | Domain→range mapping including the band/point padding rules |
+| `@uwdata/vgplot`, `mosaic-core`, `mosaic-spec`, `mosaic-sql` 0.35.1 (exact) | Dashboard component documents: plots from JSON spec fragments, inputs, cross-filter selections, query clients on the shared DuckDB instance | Linked, config-composed dashboard views over parquet; loaded only on `?mode=dashboard` (chunk `vendor-mosaic`). `mosaic-core` pins `@duckdb/duckdb-wasm` exactly, so ours is pinned to the same version |
 
 ### Build tooling
 
@@ -491,7 +492,7 @@ from Parquet to PMTiles, and the silence is why it went unnoticed.
 | **Sharing** | [share-url.ts](../src/lib/share-url.ts), [filter-layer-url.ts](../src/layers/filter-layer-url.ts), [ShareDialog.tsx](../src/components/share/ShareDialog.tsx) | Hash-encoded state, share link (combination layers travel as a base64url `combi` param), circular PNG export |
 | **PNG export** | [map-capture.ts](../src/lib/map-capture.ts) | 2048² circular export with legend and callouts |
 | **Circular embed** | [CircularExportView.tsx](../src/components/share/CircularExportView.tsx) | `?embed=circular` or `open-circular` message |
-| **Dashboard (standalone)** | [dashboard/](../src/dashboard/), [components/dashboard/](../src/components/dashboard/) | `?mode=dashboard` map-less view over parquet via DuckDB-Wasm, gated by `map.json`'s `dashboard`; the engine is loaded only on that route |
+| **Dashboard (standalone)** | [dashboard/](../src/dashboard/), [components/dashboard/](../src/components/dashboard/) | `?mode=dashboard` map-less view over parquet via DuckDB-Wasm, gated by `map.json`'s `dashboard`; the engine is loaded only on that route. A *component document* (components + layout + selections, [dashboard-spec.ts](../src/dashboard/dashboard-spec.ts)) renders through Mosaic ([dashboard/mosaic/](../src/dashboard/mosaic/), [components/dashboard/mosaic/](../src/components/dashboard/mosaic/)); a flat `widgets[]` grid through [resolve-widgets.ts](../src/dashboard/resolve-widgets.ts) |
 | **Area comparison** | [use-complementary-dashboard.ts](../src/hooks/use-complementary-dashboard.ts), [compare-slots.ts](../src/layers/compare-slots.ts) | Up to 4 areas clicked into coloured slots (dashed outlines via a numeric `compareSlot` feature state), compared in the "meer informatie" panel |
 
 ## 9. Configuration system
@@ -504,7 +505,7 @@ from Parquet to PMTiles, and the silence is why it went unnoticed.
 | `filter.json` | [area-filter.ts](../src/layers/area-filter.ts) `loadAreaFilterConfig` | Area filter levels |
 | `map.json` | [map-config.ts](../src/config/map-config.ts) `loadMapConfig` | Initial view, study area, ~16 UI flags |
 | `dashboard_semantic_model.json` | [semantic-model.ts](../src/dashboard/semantic-model.ts) `loadSemanticModel` | Parquet tables, relationships, measures |
-| `dashboard_standalone.json` / `dashboard_export.json` | [layout-config.ts](../src/dashboard/layout-config.ts) | Widget grid, on screen and in print |
+| `dashboard_standalone.json` / `dashboard_export.json` | [layout-config.ts](../src/dashboard/layout-config.ts) `loadStandaloneDocument` / `loadExportLayout`; component documents validated by [dashboard-spec.ts](../src/dashboard/dashboard-spec.ts) | Component document (Mosaic) or widget grid on screen; widget grid in print |
 | `dashboard_complementary.json` | [complementary-config.ts](../src/dashboard/complementary-config.ts) | Selection layers, zoom threshold, comparison widgets |
 
 All are cached at module level after first load. The dashboard files are fetched only when a

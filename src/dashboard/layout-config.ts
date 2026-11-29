@@ -9,6 +9,11 @@
  */
 
 import { loadConfig } from "@/config/load-config";
+import {
+  buildDashboardSpec,
+  isComponentDocument,
+  type DashboardSpec,
+} from "@/dashboard/dashboard-spec";
 
 /** What a widget renders. */
 export type WidgetKind = "chart" | "statistic" | "text";
@@ -138,13 +143,35 @@ export function buildLayout(data: unknown, file: string): DashboardLayout {
 }
 
 
-/** Load the standalone layout. Never throws; a bad file yields no widgets. */
-export async function loadStandaloneLayout(): Promise<DashboardLayout> {
-  return loadConfig({
+/**
+ * `dashboard_standalone.json` in either of its two formats: the component/layout
+ * document rendered by Mosaic (`dashboard-spec.ts`), or the older flat
+ * `widgets[]` grid. One loader for both, because `loadConfig` caches by file
+ * name — two parsers of the same file would each get whichever ran first.
+ */
+export type StandaloneDocument =
+  | { kind: "components"; spec: DashboardSpec }
+  | { kind: "widgets"; layout: DashboardLayout };
+
+/** Load the standalone document. Never throws; a bad file yields no widgets. */
+export async function loadStandaloneDocument(): Promise<StandaloneDocument> {
+  return loadConfig<StandaloneDocument>({
     name: STANDALONE_FILE,
-    onError: emptyLayout,
-    parse: (data) => buildLayout(data, STANDALONE_FILE),
+    onError: () => ({ kind: "widgets", layout: emptyLayout() }),
+    parse: (data) =>
+      isComponentDocument(data)
+        ? { kind: "components", spec: buildDashboardSpec(data, STANDALONE_FILE) }
+        : { kind: "widgets", layout: buildLayout(data, STANDALONE_FILE) },
   });
+}
+
+/**
+ * Load the standalone layout. Never throws; a bad file yields no widgets, and so
+ * does a component document — that format has no flat widget grid.
+ */
+export async function loadStandaloneLayout(): Promise<DashboardLayout> {
+  const document = await loadStandaloneDocument();
+  return document.kind === "widgets" ? document.layout : emptyLayout();
 }
 
 /**

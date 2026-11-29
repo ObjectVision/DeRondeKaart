@@ -234,6 +234,58 @@ defaults in `public/` describe an empty dashboard. `dashboard_semantic_model.jso
 own parquet URLs, so the standalone dashboard works in a project with no map layers at all;
 the files are only fetched when the dashboard actually opens.
 
+### `dashboard_standalone.json`: a component document
+
+The standalone dashboard has two formats. The older one is a flat grid,
+`{ "columns": 2, "widgets": [...] }`. The newer **component document** composes the page
+from config the way the map is composed. It renders through Mosaic on the same DuckDB
+engine:
+
+```jsonc
+{
+  "title": "Mensen - Samenvatting",
+  "selections": { "gebied": { "select": "crossfilter" } },   // named cross-filters
+  "bridge": { "selection": "gebied" },          // host postMessage selection feeds this one
+  "components": {                                // the library, by id
+    "menu_gemeente": { "kind": "input", "input": "menu", "from": "bevolking",
+                       "column": "gm_naam", "label": "Gemeente", "as": "gebied", "filterBy": "gebied" },
+    "inwoners_2026": { "kind": "statistic", "measure": "inwoners", "where": "jaar = 2026",
+                       "label": "Inwoners 2026", "icon": "groups", "filterBy": "gebied" }
+  },
+  "layout": [                                    // the tree; leaves are component ids
+    { "type": "row", "children": ["menu_gemeente", { "ref": "inwoners_2026", "span": 2 }] },
+    { "type": "section", "title": "Demografie", "children": [ ... ] }
+  ]
+}
+```
+
+| `kind` | Renders | Keys |
+|---|---|---|
+| `statistic` | the app's KPI tile | `measure`, `label`, `icon?`, `where?`, `filterBy?` |
+| `chart` | the app's donut / bar / line card | `type`, `title`, `measure`, `groupBy`, `where?`, `order?`, `colors?`, `filterBy?` |
+| `table` | a grouped summary table | `groupBy[]`, `measures[]`, `where?`, `labels?`, `orderBy?` (`-` = descending), `height?`, `filterBy?` |
+| `plot` | a Mosaic/vgplot spec fragment ([spec format](https://idl.uw.edu/mosaic/spec/)) | `spec`, `title?` |
+| `input` | a Mosaic `menu`, `search` or `slider` | `input`, `from`, `column`, `label?`, `as`, `filterBy?` |
+| `text` | a paragraph | `body`, `title?` |
+
+- `measure` / `measures` are semantic-model measure ids. `from` and a plot's `data.from`
+  are semantic-model table names. Parquet URLs belong only in `dashboard_semantic_model.json`.
+  A plot spec's own `data`, `params`, `meta` and `config` keys are dropped with a warning.
+- Every selection name used (`filterBy`, `as`, or `"$name"` inside a plot spec) must be
+  declared in `selections`. A component that uses an undeclared one is dropped with a
+  warning, because Mosaic would otherwise silently create a new, unlinked selection.
+- `where` is a SQL condition inserted as written. It is trusted config, like a measure's
+  `expression`.
+- A component that cannot be built shows as "Deze weergave is niet beschikbaar".
+- `dashboard_export.json` does not apply to component documents yet. "Exporteren" prints
+  the page as shown, and the plots stay vector because they are SVG.
+
+**Parquet shipped with the config.** A table `url` relative to the page
+(`/data/x.parquet`) is resolved against it before DuckDB reads it. That makes files in a
+`data/` folder of the project directory work: the overlay serves them at `/data/...`
+and copies them into `dist/`. `woonzorglimburg_ontwikkel/data/` holds the *synthetic*
+sample data of the "Mensen" example, built by `data/build-mensen-voorbeelddata.py`.
+
 ## Config variants (multiple datasets in one build)
 
 A project can ship several **variants** of the same map — typically model years —
@@ -466,7 +518,9 @@ Caveats:
 - `woonzorglimburg_ontwikkel/` — staging (`ontwikkel.woonzorglimburg.nl`), a
   separate project served behind basic auth. Flat (no variants); turns on
   `text_to_tool` / `speech_to_text`. Config changes are tried here first and
-  copied into `woonzorglimburg/versie_1_0/` once approved. Its `filter.json`,
+  copied into `woonzorglimburg/versie_1_0/` once approved. It also carries the
+  "Mensen" example dashboard (`dashboard: "standalone"`, a component document over
+  synthetic parquet in `data/`), which has no counterpart in woonzorglimburg yet. Its `filter.json`,
   `charts.json` and `dashboard_complementary.json` are copies of woonzorglimburg's
   — projects do not inherit from each other, so change both together.
 

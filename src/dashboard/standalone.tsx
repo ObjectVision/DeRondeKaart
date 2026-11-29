@@ -1,15 +1,20 @@
-import { Show, createEffect, createSignal, onCleanup, type JSX } from "solid-js";
+import { Match, Show, Switch, createEffect, createSignal, onCleanup, onMount, type JSX } from "solid-js";
+
+import { Dynamic } from "solid-js/web";
 
 import { Button } from "@/components/ui/button";
 import { DashboardGrid } from "@/components/dashboard/DashboardGrid";
 import { PrintLayout } from "@/components/dashboard/PrintLayout";
 import { loadChartsConfig } from "@/layers/charts";
 import { parameters, selection } from "@/dashboard/dashboard-state";
+import type { DashboardSpec } from "@/dashboard/dashboard-spec";
 import {
   loadExportLayout,
+  loadStandaloneDocument,
   loadStandaloneLayout,
   type DashboardExportLayout,
   type DashboardLayout,
+  type StandaloneDocument,
 } from "@/dashboard/layout-config";
 import { useDashboardBridge } from "@/dashboard/postmessage-bridge";
 import type { QueryFilter } from "@/dashboard/query-builder";
@@ -20,17 +25,13 @@ import {
   type SemanticModel,
 } from "@/dashboard/semantic-model";
 import type { DuckDbEngine } from "@/dashboard/duckdb-engine";
+import type { MosaicRuntime } from "@/dashboard/mosaic/runtime";
 
 /**
- * The standalone dashboard: `?mode=dashboard` on a project whose map.json
- * allows it. No MapView is mounted, so MapLibre and the tile stack never load.
- *
- * DuckDB is pulled in with `await import()` from here — this module is itself
- * only imported dynamically by `main.tsx`, so a map-only visitor downloads
- * neither. See plans/dashboard-capabilities.md §4 for the rules that keep it
- * that way.
+ * The widget dashboard: the flat `widgets[]` grid of `dashboard_standalone.json`,
+ * resolved query by query through `resolve-widgets.ts`.
  */
-export function DashboardApp(): JSX.Element {
+function WidgetDashboardApp(): JSX.Element {
   const [layout, setLayout] = createSignal<DashboardLayout | null>(null);
   const [exportLayout, setExportLayout] = createSignal<DashboardExportLayout | null>(null);
   const [widgets, setWidgets] = createSignal<ResolvedWidget[]>([]);
@@ -135,19 +136,7 @@ export function DashboardApp(): JSX.Element {
   return (
     <div class="min-h-screen bg-gray-50 p-4">
       <div class="dashboard-screen mx-auto max-w-6xl">
-        <div class="mb-4 flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <Show when={layout()?.title}>
-              {(title) => <h1 class="text-xl font-bold text-gray-900">{title()}</h1>}
-            </Show>
-            <Show when={layout()?.subtitle}>
-              {(subtitle) => <p class="text-sm text-gray-600">{subtitle()}</p>}
-            </Show>
-          </div>
-          <Button variant="ghost" onClick={() => window.print()} title="Exporteren als PDF">
-            Exporteren
-          </Button>
-        </div>
+        <DashboardHeader title={layout()?.title} subtitle={layout()?.subtitle} />
 
         <Show
           when={!loading()}
@@ -175,5 +164,164 @@ export function DashboardApp(): JSX.Element {
         {(print) => <PrintLayout layout={print()} widgets={widgets()} />}
       </Show>
     </div>
+  );
+}
+
+interface DashboardHeaderProps {
+  title?: string;
+  subtitle?: string;
+}
+
+function DashboardHeader(props: DashboardHeaderProps): JSX.Element {
+  return (
+    <div class="mb-4 flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <Show when={props.title}>
+          {(title) => <h1 class="text-xl font-bold text-gray-900">{title()}</h1>}
+        </Show>
+        <Show when={props.subtitle}>
+          {(subtitle) => <p class="text-sm text-gray-600">{subtitle()}</p>}
+        </Show>
+      </div>
+      <Button variant="ghost" onClick={() => window.print()} title="Exporteren als PDF">
+        Exporteren
+      </Button>
+    </div>
+  );
+}
+
+interface ComponentDashboardAppProps {
+  spec: DashboardSpec;
+}
+
+interface LoadedComponentDashboard {
+  runtime: MosaicRuntime;
+  model: SemanticModel;
+  View: typeof import("@/components/dashboard/mosaic/MosaicDashboard").MosaicDashboard;
+}
+
+/**
+ * The component dashboard: `components` + `layout` rendered by Mosaic on the
+ * shared DuckDB engine. Components filter themselves through their selections,
+ * so unlike the widget dashboard nothing here re-runs on a host selection — the
+ * bridge turns it into a selection clause instead (`MosaicDashboard`).
+ *
+ * The runtime and the views are imported dynamically: Mosaic, like DuckDB, must
+ * never reach the map application's bundle (plans/dashboard-capabilities.md §4).
+ */
+function ComponentDashboardApp(props: ComponentDashboardAppProps): JSX.Element {
+  const [loaded, setLoaded] = createSignal<LoadedComponentDashboard | null>(null);
+  const [error, setError] = createSignal<string | null>(null);
+  let model: SemanticModel | null = null;
+
+  onMount(() => {
+    const spec = props.spec;
+    void (async () => {
+      try {
+        const [loadedModel, runtimeModule, viewModule] = await Promise.all([
+          loadSemanticModel(),
+          import("@/dashboard/mosaic/runtime"),
+          import("@/components/dashboard/mosaic/MosaicDashboard"),
+        ]);
+        model = loadedModel;
+        const runtime = await runtimeModule.createMosaicRuntime(spec, loadedModel);
+        setLoaded({ runtime, model: loadedModel, View: viewModule.MosaicDashboard });
+      } catch (err) {
+        console.error("Kon het dashboard niet laden", err);
+        setError("Kon het dashboard niet laden.");
+      }
+    })();
+  });
+
+  useDashboardBridge({
+    ready: () => loaded() !== null,
+    onReloadTables: (urls) => {
+      const current = loaded();
+      if (!current || !model) return;
+      model = withTableUrls(model, urls);
+      // The views keep their clients; only the data under them moves.
+      void current.runtime.reload(model).catch((err: unknown) => {
+        console.error("Kon het dashboard niet herladen", err);
+      });
+    },
+  });
+
+  return (
+    <div class="min-h-screen bg-gray-50 p-4">
+      <div class="mx-auto max-w-7xl">
+        <DashboardHeader title={props.spec.title} subtitle={props.spec.subtitle} />
+        <Show when={!error()} fallback={<p class="text-sm text-red-600">{error()}</p>}>
+          <Show
+            when={loaded()}
+            fallback={<p class="text-sm text-gray-500">Gegevens worden geladen…</p>}
+          >
+            {(current) => (
+              <Show
+                when={props.spec.layout.length > 0}
+                fallback={
+                  <p class="text-sm text-gray-500">
+                    Dit dashboard heeft nog geen weergaven. Vul dashboard_standalone.json.
+                  </p>
+                }
+              >
+                <Dynamic
+                  component={current().View}
+                  spec={props.spec}
+                  model={current().model}
+                  runtime={current().runtime}
+                />
+              </Show>
+            )}
+          </Show>
+        </Show>
+      </div>
+    </div>
+  );
+}
+
+/** The spec of a component document, for `<Match>` narrowing; undefined otherwise. */
+function componentSpec(document: StandaloneDocument): DashboardSpec | undefined {
+  return document.kind === "components" ? document.spec : undefined;
+}
+
+/**
+ * The standalone dashboard: `?mode=dashboard` on a project whose map.json
+ * allows it. No MapView is mounted, so MapLibre and the tile stack never load.
+ *
+ * Dispatches on the format of dashboard_standalone.json: a component document
+ * renders through Mosaic, a `widgets[]` grid through the widget path.
+ *
+ * DuckDB (and Mosaic) are pulled in with `await import()` from here — this module is itself
+ * only imported dynamically by `main.tsx`, so a map-only visitor downloads
+ * neither. See plans/dashboard-capabilities.md §4 for the rules that keep it
+ * that way.
+ */
+export function DashboardApp(): JSX.Element {
+  const [document, setDocument] = createSignal<StandaloneDocument | null>(null);
+
+  onMount(() => {
+    void loadStandaloneDocument().then(setDocument);
+  });
+
+  return (
+    <Show
+      when={document()}
+      fallback={
+        <div class="min-h-screen bg-gray-50 p-4">
+          <p class="text-sm text-gray-500">Gegevens worden geladen…</p>
+        </div>
+      }
+    >
+      {(current) => (
+        <Switch>
+          <Match when={componentSpec(current())}>
+            {(spec) => <ComponentDashboardApp spec={spec()} />}
+          </Match>
+          <Match when={current().kind === "widgets"}>
+            <WidgetDashboardApp />
+          </Match>
+        </Switch>
+      )}
+    </Show>
   );
 }

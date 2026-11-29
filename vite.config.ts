@@ -190,13 +190,22 @@ export default defineConfig(({ mode }) => {
             // so match it before the node_modules early-return below.
             if (id.includes("vendor/parquet-wasm")) return "vendor-parquet"
             if (!id.includes("node_modules")) return
+            // Naming these chunks does not put them on the entry graph: what
+            // keeps DuckDB and Mosaic out of the map bundle is that nothing
+            // imports src/dashboard/duckdb-engine.ts or src/dashboard/mosaic/
+            // statically. Checked before "apache-arrow": DuckDB ships its own
+            // nested copy, which belongs with DuckDB, not with the map's Arrow.
+            if (id.includes("@duckdb/duckdb-wasm")) return "vendor-duckdb"
+            // The d3 modules the map's own charts use (d3-scale, d3-shape and
+            // what they import) are shared with Observable Plot. Left unnamed,
+            // they follow Plot into vendor-mosaic and the map would preload
+            // Mosaic and DuckDB. Only these: the d3 modules Plot alone needs
+            // stay in vendor-mosaic, off the map's startup.
+            if (/node_modules[\\/](d3-(scale|shape|array|format|interpolate|color|time|time-format|path)|internmap)[\\/]/.test(id)) return "vendor-d3"
+            if (id.includes("@uwdata/") || id.includes("@observablehq/plot")) return "vendor-mosaic"
             if (id.includes("parquet-wasm")) return "vendor-parquet"
             if (id.includes("apache-arrow")) return "vendor-arrow"
             if (id.includes("maplibre")) return "vendor-maplibre"
-            // Naming this chunk does not put it on the entry graph: what keeps
-            // DuckDB out of the map bundle is that nothing imports
-            // src/dashboard/duckdb-engine.ts statically.
-            if (id.includes("@duckdb/duckdb-wasm")) return "vendor-duckdb"
           },
         },
       },

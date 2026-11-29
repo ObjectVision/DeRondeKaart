@@ -1,0 +1,107 @@
+{
+  "title": "Mensen - Samenvatting",
+  "subtitle": "Voorbeeld met synthetische gegevens: de totalen voor Limburg kloppen, de cijfers per gebied zijn verzonnen.",
+  "selections": {
+    "gebied": { "select": "crossfilter" }
+  },
+  "bridge": { "selection": "gebied" },
+  "components": {
+    "menu_gemeente": { "kind": "input", "input": "menu", "from": "bevolking", "column": "gm_naam", "label": "Gemeente", "as": "gebied", "filterBy": "gebied" },
+    "menu_wijk": { "kind": "input", "input": "menu", "from": "bevolking", "column": "wk_naam", "label": "Wijk", "as": "gebied", "filterBy": "gebied" },
+    "menu_buurt": { "kind": "input", "input": "menu", "from": "bevolking", "column": "bu_naam", "label": "Buurt", "as": "gebied", "filterBy": "gebied" },
+
+    "inwoners_2026": { "kind": "statistic", "measure": "inwoners", "where": "jaar = 2026", "label": "Inwoners 2026", "icon": "groups", "filterBy": "gebied" },
+    "inwoners_2040": { "kind": "statistic", "measure": "inwoners", "where": "jaar = 2040", "label": "Inwoners 2040", "icon": "groups", "filterBy": "gebied" },
+    "huishoudens_2026": { "kind": "statistic", "measure": "huishoudens", "where": "jaar = 2026", "label": "Aantal huishoudens 2026", "icon": "home", "filterBy": "gebied" },
+    "huishoudens_2040": { "kind": "statistic", "measure": "huishoudens", "where": "jaar = 2040", "label": "Aantal huishoudens 2040", "icon": "home", "filterBy": "gebied" },
+
+    "leeftijd_2026": {
+      "kind": "chart", "type": "donut", "title": "2026",
+      "measure": "inwoners", "groupBy": "leeftijdsgroep", "where": "jaar = 2026", "filterBy": "gebied",
+      "order": ["00-17", "18-29", "30-44", "45-66", "67-74", "75-plus"],
+      "colors": { "00-17": "#1DB01D", "18-29": "#0B5D0B", "30-44": "#12AFAF", "45-66": "#1960B8", "67-74": "#0A0AA8", "75-plus": "#A9A9A9" }
+    },
+    "leeftijd_2040": {
+      "kind": "chart", "type": "donut", "title": "2040",
+      "measure": "inwoners", "groupBy": "leeftijdsgroep", "where": "jaar = 2040", "filterBy": "gebied",
+      "order": ["00-17", "18-29", "30-44", "45-66", "67-74", "75-plus"],
+      "colors": { "00-17": "#1DB01D", "18-29": "#0B5D0B", "30-44": "#12AFAF", "45-66": "#1960B8", "67-74": "#0A0AA8", "75-plus": "#A9A9A9" }
+    },
+    "leeftijd_aandeel": {
+      "kind": "plot",
+      "title": "Aandeel per leeftijdsgroep, 2026–2040",
+      "spec": {
+        "plot": [
+          {
+            "mark": "areaY",
+            "data": { "from": "bevolking", "filterBy": "$gebied" },
+            "x": "jaar",
+            "y": { "sum": "inwoners" },
+            "fill": "leeftijdsgroep",
+            "offset": "normalize",
+            "order": ["00-17", "18-29", "30-44", "45-66", "67-74", "75-plus"]
+          },
+          { "legend": "color" }
+        ],
+        "colorDomain": ["00-17", "18-29", "30-44", "45-66", "67-74", "75-plus"],
+        "colorRange": ["#1DB01D", "#0B5D0B", "#12AFAF", "#1960B8", "#0A0AA8", "#A9A9A9"],
+        "xTickFormat": "d",
+        "xLabel": "Jaar",
+        "yLabel": "Aandeel",
+        "yTickFormat": "%",
+        "width": 1100,
+        "height": 260,
+        "marginLeft": 45
+      }
+    },
+
+    "huishoudens_2026_donut": {
+      "kind": "chart", "type": "donut", "title": "2026",
+      "measure": "huishoudens", "groupBy": "categorie", "where": "jaar = 2026", "filterBy": "gebied",
+      "order": ["alleenstaand", "meerpersoons zonder kinderen", "meerpersoons met kinderen"],
+      "colors": { "alleenstaand": "#1DB01D", "meerpersoons zonder kinderen": "#0B5D0B", "meerpersoons met kinderen": "#12AFAF" }
+    },
+    "huishoudens_2040_donut": {
+      "kind": "chart", "type": "donut", "title": "2040",
+      "measure": "huishoudens", "groupBy": "categorie", "where": "jaar = 2040", "filterBy": "gebied",
+      "order": ["alleenstaand", "meerpersoons zonder kinderen", "meerpersoons met kinderen"],
+      "colors": { "alleenstaand": "#1DB01D", "meerpersoons zonder kinderen": "#0B5D0B", "meerpersoons met kinderen": "#12AFAF" }
+    },
+
+    "inwoners_per_gemeente": {
+      "kind": "table",
+      "title": "Inwoners per gemeente, 2026",
+      "groupBy": ["gm_naam"],
+      "measures": ["inwoners"],
+      "where": "jaar = 2026",
+      "labels": { "gm_naam": "Gemeente", "inwoners": "Inwoners 2026" },
+      "orderBy": "-inwoners",
+      "height": 320,
+      "filterBy": "gebied"
+    }
+  },
+  "layout": [
+    { "type": "row", "children": ["menu_gemeente", "menu_wijk", "menu_buurt"] },
+    { "type": "row", "children": ["inwoners_2026", "inwoners_2040", "huishoudens_2026", "huishoudens_2040"] },
+    {
+      "type": "section",
+      "title": "Demografie - inwoners",
+      "children": [
+        { "type": "row", "children": ["leeftijd_2026", "leeftijd_2040"] },
+        "leeftijd_aandeel"
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Demografie - huishoudens",
+      "children": [
+        { "type": "row", "children": ["huishoudens_2026_donut", "huishoudens_2040_donut"] }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "Per gemeente",
+      "children": ["inwoners_per_gemeente"]
+    }
+  ]
+}
