@@ -28,6 +28,7 @@ import type {
 } from "@/dashboard/dashboard-spec";
 import { RowsClient } from "@/dashboard/mosaic/clients";
 import { groupQuery, statisticQuery, tableQuery } from "@/dashboard/mosaic/queries";
+import { plotWidth } from "@/dashboard/mosaic/layout-math";
 import { chartFromRows, statFromRows, toNumber, type Row } from "@/dashboard/mosaic/results";
 import type { MosaicRuntime } from "@/dashboard/mosaic/runtime";
 import type { ModelMeasure, SemanticModel } from "@/dashboard/semantic-model";
@@ -232,13 +233,51 @@ interface ElementViewProps<C> {
   runtime: MosaicRuntime;
 }
 
+/** The bit of a vgplot `Plot` instance the resize path uses. */
+interface ResizablePlot {
+  setAttribute: (name: string, value: unknown) => boolean;
+  render: () => Promise<void>;
+}
+
+/** Smallest width change, px, worth a redraw. */
+const RESIZE_THRESHOLD = 8;
+
+/**
+ * Redraw every plot inside a Mosaic element at a new width. A vgplot plot
+ * element exposes its `Plot` as `element.value`; setting `width` and rendering
+ * reuses the data already loaded, so a resize never re-queries DuckDB.
+ */
+function resizePlots(root: Element, width: number): void {
+  const elements = root.matches(".plot") ? [root] : [...root.querySelectorAll(".plot")];
+  for (const element of elements) {
+    const plot = (element as Element & { value?: ResizablePlot }).value;
+    if (!plot || typeof plot.setAttribute !== "function") continue;
+    if (plot.setAttribute("width", width)) void plot.render();
+  }
+}
+
+/**
+ * A Mosaic spec fragment, drawn at its container's width. A `width` in the spec
+ * is a maximum: on a narrower screen the plot shrinks to fit rather than
+ * scrolling sideways. Plots in an `hconcat` each get the full width, so those
+ * still scroll inside the card.
+ */
 export function PlotView(props: ElementViewProps<PlotComponent>): JSX.Element {
   const [failed, setFailed] = createSignal(false);
   let host: HTMLDivElement | undefined;
   let disposed = false;
+  let observer: ResizeObserver | null = null;
+  let frame = 0;
 
   onMount(() => {
-    const spec = { ...props.component.spec, plotDefaults: PLOT_DEFAULTS };
+    const raw = props.component.spec;
+    const specWidth = typeof raw.width === "number" ? raw.width : undefined;
+    const initial = plotWidth(host?.clientWidth ?? null, specWidth);
+    const spec = {
+      ...raw,
+      ...(initial ? { width: initial } : {}),
+      plotDefaults: PLOT_DEFAULTS,
+    };
     void (async () => {
       try {
         const ast = parseSpec(spec as Parameters<typeof parseSpec>[0]);
@@ -250,6 +289,16 @@ export function PlotView(props: ElementViewProps<PlotComponent>): JSX.Element {
         });
         if (disposed || !host) return;
         host.appendChild(element);
+
+        let current = initial;
+        observer = new ResizeObserver((entries) => {
+          const next = plotWidth(entries[0]?.contentRect.width ?? null, specWidth);
+          if (!next || (current !== null && Math.abs(next - current) < RESIZE_THRESHOLD)) return;
+          current = next;
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => resizePlots(element, next));
+        });
+        observer.observe(host);
       } catch (err) {
         // mosaic-spec throws on a spec it cannot parse; one bad component must
         // not take the page down, so it becomes the unavailable tile.
@@ -260,13 +309,16 @@ export function PlotView(props: ElementViewProps<PlotComponent>): JSX.Element {
   });
   onCleanup(() => {
     disposed = true;
+    observer?.disconnect();
+    cancelAnimationFrame(frame);
   });
 
   return (
     <Show when={!failed()} fallback={<UnavailableTile />}>
       <div class={CARD}>
         <CardTitle title={props.component.title} />
-        <div ref={host} class="overflow-x-auto" />
+        {/* Mosaic sets display:flex on a plot; wrapping puts the legend under a full-width chart. */}
+        <div ref={host} class="overflow-x-auto [&_.plot]:flex-wrap [&_.plot]:gap-2" />
       </div>
     </Show>
   );

@@ -36,6 +36,9 @@ async function bootstrap() {
       // Like the circular embed below: no MapView mounts, so the map's onLoad —
       // which dismisses the splash everywhere else — never fires here.
       dismissSplash()
+      // Scopes the dashboard's print rules in index.css; the map's own
+      // no-scroll document is left alone.
+      document.documentElement.classList.add('dashboard-mode')
       // Dynamic: this is what keeps the dashboard and DuckDB out of the map
       // application's bundle entirely.
       const { DashboardApp } = await import('@/dashboard/standalone')

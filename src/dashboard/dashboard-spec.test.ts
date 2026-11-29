@@ -46,6 +46,7 @@ describe("buildDashboardSpec", () => {
     const row = spec.layout[0] as RowNode;
     expect(row.type).toBe("row");
     expect(row.columns).toBe(3);
+    expect(row.minWidth).toBe(220);
     expect(row.children.map((child) => (child as ComponentNode).span)).toEqual([1, 2]);
     expect(warn).not.toHaveBeenCalled();
   });
@@ -106,6 +107,20 @@ describe("buildDashboardSpec", () => {
     const plot = spec.components.get("plot");
     expect(plot?.kind).toBe("plot");
     expect(plot && "spec" in plot ? Object.keys(plot.spec) : []).toEqual(["plot"]);
+  });
+
+  it("keeps a valid row minWidth and defaults an invalid one", () => {
+    const rows = buildDashboardSpec(
+      {
+        ...BASE,
+        layout: [
+          { type: "row", minWidth: 300, children: ["inwoners"] },
+          { type: "row", minWidth: -5, children: ["inwoners"] },
+        ],
+      },
+      "test.json",
+    ).layout as RowNode[];
+    expect(rows.map((row) => row.minWidth)).toEqual([300, 220]);
   });
 
   it("drops a layout node with no usable children and an unknown node type", () => {

@@ -8,7 +8,17 @@
  *
  * Reached only through `await import()` (see `src/dashboard/mosaic/runtime.ts`).
  */
-import { For, Match, Show, Switch, createEffect, type JSX } from "solid-js";
+import {
+  For,
+  Match,
+  Show,
+  Switch,
+  createEffect,
+  createSignal,
+  onCleanup,
+  onMount,
+  type JSX,
+} from "solid-js";
 
 import {
   ChartView,
@@ -28,6 +38,7 @@ import type {
 } from "@/dashboard/dashboard-spec";
 import { selection } from "@/dashboard/dashboard-state";
 import { bridgeClause, createBridgeSource } from "@/dashboard/mosaic/bridge";
+import { ROW_GAP, effectiveColumns } from "@/dashboard/mosaic/layout-math";
 import type { MosaicRuntime } from "@/dashboard/mosaic/runtime";
 import type { SemanticModel } from "@/dashboard/semantic-model";
 
@@ -112,42 +123,49 @@ function NodeView(props: NodeViewProps): JSX.Element {
   );
 }
 
-interface ChildrenProps extends MosaicDashboardProps {
-  nodes: LayoutNode[];
-  columns: number;
+interface RowViewProps extends MosaicDashboardProps {
+  node: RowNode;
 }
 
-/** A grid of child nodes; each child spans `min(span, columns)` columns. */
-function ChildGrid(props: ChildrenProps): JSX.Element {
+/**
+ * A grid of child nodes that reflows to its own width: as many of the row's
+ * `columns` as fit at `minWidth` each, so a four-tile row becomes 2×2 and then
+ * a single column on a phone. Each child spans `min(span, columns shown)`.
+ *
+ * Measured with a ResizeObserver rather than CSS: `auto-fit` ignores per-child
+ * spans, and container-query breakpoints would have to be spelled out for
+ * every column count.
+ */
+function RowView(props: RowViewProps): JSX.Element {
+  const [width, setWidth] = createSignal<number | null>(null);
+  let element: HTMLDivElement | undefined;
+
+  onMount(() => {
+    if (!element) return;
+    const observer = new ResizeObserver((entries) => {
+      setWidth(entries[0]?.contentRect.width ?? null);
+    });
+    observer.observe(element);
+    onCleanup(() => observer.disconnect());
+  });
+
+  const columns = (): number =>
+    effectiveColumns(width(), props.node.columns, props.node.minWidth, ROW_GAP);
+
   return (
     <div
+      ref={element}
       class="grid gap-3"
-      style={{ "grid-template-columns": `repeat(${props.columns}, minmax(0, 1fr))` }}
+      style={{ "grid-template-columns": `repeat(${columns()}, minmax(0, 1fr))` }}
     >
-      <For each={props.nodes}>
+      <For each={props.node.children}>
         {(child) => (
-          <div class="min-w-0" style={{ "grid-column": `span ${Math.min(child.span, props.columns)}` }}>
+          <div class="min-w-0" style={{ "grid-column": `span ${Math.min(child.span, columns())}` }}>
             <NodeView spec={props.spec} model={props.model} runtime={props.runtime} node={child} />
           </div>
         )}
       </For>
     </div>
-  );
-}
-
-interface RowViewProps extends MosaicDashboardProps {
-  node: RowNode;
-}
-
-function RowView(props: RowViewProps): JSX.Element {
-  return (
-    <ChildGrid
-      spec={props.spec}
-      model={props.model}
-      runtime={props.runtime}
-      nodes={props.node.children}
-      columns={props.node.columns}
-    />
   );
 }
 
@@ -159,7 +177,7 @@ interface SectionViewProps extends MosaicDashboardProps {
 function SectionView(props: SectionViewProps): JSX.Element {
   return (
     <section
-      class={props.node.card ? "rounded-xl border border-gray-200 bg-white p-4" : ""}
+      class={props.node.card ? "rounded-xl border border-gray-200 bg-white p-3 sm:p-4" : ""}
     >
       <Show when={props.node.title}>
         {(title) => <h2 class="mb-3 text-base font-semibold text-gray-900">{title()}</h2>}

@@ -49,7 +49,6 @@
         "xLabel": "Jaar",
         "yLabel": "Aandeel",
         "yTickFormat": "%",
-        "width": 1100,
         "height": 260,
         "marginLeft": 45
       }
@@ -81,13 +80,13 @@
     }
   },
   "layout": [
-    { "type": "row", "children": ["menu_gemeente", "menu_wijk", "menu_buurt"] },
-    { "type": "row", "children": ["inwoners_2026", "inwoners_2040", "huishoudens_2026", "huishoudens_2040"] },
+    { "type": "row", "minWidth": 200, "children": ["menu_gemeente", "menu_wijk", "menu_buurt"] },
+    { "type": "row", "minWidth": 170, "children": ["inwoners_2026", "inwoners_2040", "huishoudens_2026", "huishoudens_2040"] },
     {
       "type": "section",
       "title": "Demografie - inwoners",
       "children": [
-        { "type": "row", "children": ["leeftijd_2026", "leeftijd_2040"] },
+        { "type": "row", "minWidth": 300, "children": ["leeftijd_2026", "leeftijd_2040"] },
         "leeftijd_aandeel"
       ]
     },
@@ -95,7 +94,7 @@
       "type": "section",
       "title": "Demografie - huishoudens",
       "children": [
-        { "type": "row", "children": ["huishoudens_2026_donut", "huishoudens_2040_donut"] }
+        { "type": "row", "minWidth": 300, "children": ["huishoudens_2026_donut", "huishoudens_2040_donut"] }
       ]
     },
     {

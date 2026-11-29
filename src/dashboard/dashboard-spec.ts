@@ -19,6 +19,7 @@
  * Same stance as every config module: never throws, invalid parts are dropped
  * with a `console.warn`.
  */
+import { DEFAULT_MIN_COLUMN_WIDTH } from "@/dashboard/mosaic/layout-math";
 import type { ChartType } from "@/layers/charts";
 import type { ChartValueFormat } from "@/layers/types";
 
@@ -114,8 +115,13 @@ export interface ComponentNode {
 
 export interface RowNode {
   type: "row";
-  /** Grid columns; defaults to the number of children. */
+  /** Grid columns at full width; defaults to the total span of the children. */
   columns: number;
+  /**
+   * Narrowest a column may get, px. A narrower row shows fewer columns, down to
+   * one, so the dashboard reflows on small screens.
+   */
+  minWidth: number;
   span: number;
   children: LayoutNode[];
 }
@@ -146,6 +152,7 @@ const CHART_TYPES: ChartType[] = ["donut", "bar", "line"];
 const INPUT_TYPES: InputType[] = ["menu", "search", "slider"];
 const FORMATS: ChartValueFormat[] = ["number", "percent", "currency"];
 const MAX_COLUMNS = 12;
+const MAX_MIN_WIDTH = 2000;
 const DEFAULT_ICON = "insights";
 
 type Obj = Record<string, unknown>;
@@ -346,6 +353,7 @@ function validateNode(
     return {
       type: "row",
       columns: positiveInt(raw.columns, Math.min(width, MAX_COLUMNS), MAX_COLUMNS),
+      minWidth: positiveInt(raw.minWidth, DEFAULT_MIN_COLUMN_WIDTH, MAX_MIN_WIDTH),
       span,
       children,
     };

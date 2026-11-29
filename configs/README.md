@@ -276,6 +276,12 @@ engine:
   warning, because Mosaic would otherwise silently create a new, unlinked selection.
 - `where` is a SQL condition inserted as written. It is trusted config, like a measure's
   `expression`.
+- Layout is responsive:
+  - A row shows as many of its `columns` as fit at its `minWidth` (px, default `220`). On a
+    phone a four-tile row becomes 2×2 and then a single column.
+  - `columns` defaults to the children's total `span`.
+  - A plot is drawn at its card's width, and a `width` in its spec is only a maximum. A
+    resize redraws from the data already loaded, without new queries.
 - A component that cannot be built shows as "Deze weergave is niet beschikbaar".
 - `dashboard_export.json` does not apply to component documents yet. "Exporteren" prints
   the page as shown, and the plots stay vector because they are SVG.

@@ -28,6 +28,16 @@ import type { DuckDbEngine } from "@/dashboard/duckdb-engine";
 import type { MosaicRuntime } from "@/dashboard/mosaic/runtime";
 
 /**
+ * The page wrapper scrolls itself. The document cannot: `html`/`body` are
+ * `overflow: hidden` and `#root` is `position: fixed` for the full-viewport map
+ * (src/index.css), so a dashboard taller than the window — zoomed in, a small
+ * window, a phone — would otherwise be cut off. `h-full` resolves against the
+ * fixed `#root`, i.e. the viewport. Print undoes this via `html.dashboard-mode`
+ * in index.css, so a long dashboard prints across pages.
+ */
+const PAGE_CLASS = "dashboard-page h-full overflow-y-auto overscroll-contain bg-gray-50";
+
+/**
  * The widget dashboard: the flat `widgets[]` grid of `dashboard_standalone.json`,
  * resolved query by query through `resolve-widgets.ts`.
  */
@@ -134,7 +144,7 @@ function WidgetDashboardApp(): JSX.Element {
   });
 
   return (
-    <div class="min-h-screen bg-gray-50 p-4">
+    <div class={`${PAGE_CLASS} p-4`}>
       <div class="dashboard-screen mx-auto max-w-6xl">
         <DashboardHeader title={layout()?.title} subtitle={layout()?.subtitle} />
 
@@ -183,7 +193,12 @@ function DashboardHeader(props: DashboardHeaderProps): JSX.Element {
           {(subtitle) => <p class="text-sm text-gray-600">{subtitle()}</p>}
         </Show>
       </div>
-      <Button variant="ghost" onClick={() => window.print()} title="Exporteren als PDF">
+      <Button
+        variant="ghost"
+        class="shrink-0"
+        onClick={() => window.print()}
+        title="Exporteren als PDF"
+      >
         Exporteren
       </Button>
     </div>
@@ -247,7 +262,7 @@ function ComponentDashboardApp(props: ComponentDashboardAppProps): JSX.Element {
   });
 
   return (
-    <div class="min-h-screen bg-gray-50 p-4">
+    <div class={`${PAGE_CLASS} p-2 sm:p-4`}>
       <div class="mx-auto max-w-7xl">
         <DashboardHeader title={props.spec.title} subtitle={props.spec.subtitle} />
         <Show when={!error()} fallback={<p class="text-sm text-red-600">{error()}</p>}>
@@ -307,7 +322,7 @@ export function DashboardApp(): JSX.Element {
     <Show
       when={document()}
       fallback={
-        <div class="min-h-screen bg-gray-50 p-4">
+        <div class={`${PAGE_CLASS} p-4`}>
           <p class="text-sm text-gray-500">Gegevens worden geladen…</p>
         </div>
       }

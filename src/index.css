@@ -64,6 +64,25 @@ html, body {
   inset: 0;
 }
 
+/* The standalone dashboard (?mode=dashboard) lives in the same fixed #root, so
+   it scrolls inside its own page wrapper (.dashboard-page, standalone.tsx).
+   In print that wrapper and the locked document would clip a long dashboard
+   to one page, so print unlocks them — only in dashboard mode. */
+@media print {
+  html.dashboard-mode,
+  html.dashboard-mode body {
+    height: auto;
+    overflow: visible;
+  }
+  html.dashboard-mode #root {
+    position: static;
+  }
+  html.dashboard-mode .dashboard-page {
+    height: auto;
+    overflow: visible;
+  }
+}
+
 /* Scrollbar styling for the app's rounded floating cards: a thin rounded
    thumb on a transparent track, inset from the top/bottom so it never
    squares off the card's rounded-2xl corners. */
