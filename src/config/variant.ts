@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import type { VariantsConfig } from "@/config/map-config";
+import type { TitlebarConfig, VariantsConfig } from "@/config/map-config";
 
 /**
  * Runtime config variants — two datasets (e.g. model years 2025 and 2026)
@@ -86,6 +86,15 @@ export function variantStudyArea(rootId: string | undefined): string | undefined
 export function variantPickLayer(rootId: string | undefined): string | undefined {
   const id = variantId();
   return config?.items.find((item) => item.id === id)?.pickLayer ?? rootId;
+}
+
+/**
+ * The titlebar for the ACTIVE variant: its own `titlebar` (which replaces the
+ * root one whole), else `root`. Reactive like `variantStudyArea`.
+ */
+export function variantTitlebar(root: TitlebarConfig | undefined): TitlebarConfig | undefined {
+  const id = variantId();
+  return config?.items.find((item) => item.id === id)?.titlebar ?? root;
 }
 
 /** Whether `id` names a declared variant. */

@@ -37,6 +37,11 @@ once the right map holds a layer that counts as comparison content; a layer with
 > comparison mode, not a separate feature or a distinct kind of layer. Prefer
 > *comparison mode* in code and *Verschilkaart* in Dutch user-facing text.
 
+**Titlebar** — the optional bar above the map, with a logo at the left and a
+centred title; `titlebar` in `map.json`, at the root or per variant. Not part of
+the map **chrome** (the floating buttons and cards), which it pushes down.
+`src/components/ui/Titlebar.tsx`.
+
 **Basemap** — the background style, a whole MapLibre style rather than a layer.
 Switching one wipes every source and layer on the map, which is why several
 modules expose a `resync()` that re-adds their own.

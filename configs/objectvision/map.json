@@ -27,7 +27,12 @@
           4.61479,
           52.41961
         ],
-        "zoom": 11.05
+        "zoom": 11.05,
+        "titlebar": {
+          "active": true,
+          "title": "Kennemerland & IJmond",
+          "logo": "https://data.derondekaart.nl/logo/logo_wonenenzorgopdekaart.png"
+        }
       },
       {
         "id": "nl2120",

@@ -137,9 +137,14 @@ function DialogContent(props: DialogContentProps): JSX.Element {
                 // the dialog ends up with no `top` at all. The underscores in
                 // the max-height are Tailwind's escape for the spaces CSS
                 // requires around a calc operator.
+                //
+                // `--titlebar-h` is the optional bar above the map (Titlebar.tsx,
+                // 0 or unset without one): the chrome sits that much lower, so
+                // the dialog is pushed down by a margin and shortened to match.
                 "fixed left-1/2 z-50 w-[min(64rem,calc(100vw-2rem))] -translate-x-1/2",
-                "top-13 max-h-[calc(100vh_-_3.75rem)]",
-                "sm:top-15 sm:max-h-[calc(100vh_-_4.75rem)]",
+                "mt-[var(--titlebar-h,0px)]",
+                "top-13 max-h-[calc(100vh_-_3.75rem_-_var(--titlebar-h,0px))]",
+                "sm:top-15 sm:max-h-[calc(100vh_-_4.75rem_-_var(--titlebar-h,0px))]",
                 // `app-scrollbar` lives here rather than in each caller: the
                 // scroll container is this element, which exposes no ref.
                 "app-scrollbar overflow-y-auto rounded-2xl bg-white p-6 shadow-lg outline-none",

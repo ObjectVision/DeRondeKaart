@@ -200,6 +200,28 @@ export interface VariantItem {
    */
   center?: [number, number];
   zoom?: number;
+  /**
+   * Override of map.json's `titlebar` for this variant. Replaces the root value
+   * whole — no key-by-key merge — so a variant can also switch a root bar off
+   * with `{ "active": false }`. Undefined = the root value applies.
+   *
+   * Runtime, like `studyarea`: the bar follows the ACTIVE variant (see
+   * `variantTitlebar`), so it appears and disappears on a variant switch.
+   */
+  titlebar?: TitlebarConfig;
+}
+
+/**
+ * The optional bar above the map (`titlebar` in map.json): a logo at the left
+ * and a title centred on the full width. Rendered by `Titlebar` only when
+ * `active` is true and at least one of `title` / `logo` is set.
+ */
+export interface TitlebarConfig {
+  active: boolean;
+  /** Text centred in the bar. */
+  title?: string;
+  /** Image URL, absolute or root-relative. */
+  logo?: string;
 }
 
 /**
@@ -263,6 +285,11 @@ export interface MapConfig {
    * Omitted everywhere else, and then `pickLayer` serves both maps as before.
    */
   pickLayerRight?: string;
+  /**
+   * Optional bar above the map with a logo and a title. A variant item may
+   * replace it (see `VariantItem.titlebar`); read it through `variantTitlebar`.
+   */
+  titlebar?: TitlebarConfig;
   /**
    * Whether a Google Street View panel opens on map click. Defaults to `false`
    * when omitted; set to `true` in map.json to enable it.
@@ -741,6 +768,8 @@ function validateVariants(value: unknown): VariantsConfig | null {
       if (zoom !== null) item.zoom = zoom;
       else console.warn(`map.json: variant "${id}" has invalid "zoom" ${JSON.stringify(overrides.zoom)}; ignoring`);
     }
+    const titlebar = validateTitlebar(overrides.titlebar, `variant "${id}"`);
+    if (titlebar) item.titlebar = titlebar;
     items.push(item);
   }
 
@@ -814,6 +843,34 @@ function variantLayerId(value: unknown, id: string, key: string): string | undef
   if (typeof value === "string" && value.length > 0) return value;
   console.warn(`map.json: variant "${id}" has invalid "${key}" ${JSON.stringify(value)}; ignoring`);
   return undefined;
+}
+
+/**
+ * A `titlebar` object (root or variant): `active` boolean (default false),
+ * optional non-empty `title` / `logo` strings. A bad key is warned about and
+ * dropped; a value that is not an object at all is ignored entirely.
+ * `where` names the owner in warnings ("root", `variant "x"`).
+ */
+export function validateTitlebar(value: unknown, where: string): TitlebarConfig | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    console.warn(`map.json: ${where} has invalid "titlebar" ${JSON.stringify(value)}; ignoring`);
+    return undefined;
+  }
+  const raw = value as Record<string, unknown>;
+  const out: TitlebarConfig = { active: false };
+  if (typeof raw.active === "boolean") out.active = raw.active;
+  else if (raw.active !== undefined) {
+    console.warn(`map.json: ${where} has invalid "titlebar.active" ${JSON.stringify(raw.active)}; using false`);
+  }
+  for (const key of ["title", "logo"] as const) {
+    const v = raw[key];
+    if (typeof v === "string" && v.trim().length > 0) out[key] = v.trim();
+    else if (v !== undefined) {
+      console.warn(`map.json: ${where} has invalid "titlebar.${key}" ${JSON.stringify(v)}; ignoring`);
+    }
+  }
+  return out;
 }
 
 /** Coerce an [r,g,b] or [r,g,b,a] array of 0–255 ints into a color tuple. */
@@ -1162,6 +1219,8 @@ function buildMapConfig(data: Record<string, unknown>): MapConfig {
     console.warn(`map.json: invalid "pickLayer" ${JSON.stringify(data.pickLayer)}; ignoring`);
   }
 
+  const titlebar = validateTitlebar(data.titlebar, "root");
+
   let contextPage: string | undefined;
   if (typeof data.contextPage === "string" && data.contextPage.length > 0) {
     contextPage = data.contextPage;
@@ -1340,6 +1399,7 @@ function buildMapConfig(data: Record<string, unknown>): MapConfig {
     studyarea,
     pickLayer,
     pickLayerRight,
+    titlebar,
     streetview,
     searchbar,
     navigation,

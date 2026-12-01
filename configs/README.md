@@ -382,7 +382,7 @@ variants, keeping them would silently repoint each layer at another year.
 ### Per-variant boot flags
 
 A variant item may override `text_to_tool`, `speech_to_text`, `center` and
-`zoom` (and `studyarea`, below) — the only `map.json` keys that can differ per
+`zoom` (and `studyarea`, `pickLayer`, `titlebar`, below) — the only `map.json` keys that can differ per
 variant:
 
 ```json
@@ -432,6 +432,29 @@ on empty map, with its wijk-informatie window (`wijk_klik`, see
 ```json
 { "id": "wonenenzorgopdekaart", "studyarea": "wzw_studiegebied", "pickLayer": "wijk_klik" }
 ```
+
+### Titlebar (root or per variant)
+
+`titlebar` adds a bar above the map: `logo` at the left, `title` centred on
+the full width. All three keys are optional; the bar shows only with
+`"active": true` and a `title` or `logo`. `logo` is an image URL, absolute or
+root-relative.
+
+```json
+{ "id": "wonenenzorgopdekaart",
+  "titlebar": { "active": true, "title": "Kennemerland & IJmond",
+                "logo": "https://data.derondekaart.nl/logo/logo_wonenenzorgopdekaart.png" } }
+```
+
+It may sit at the root of `map.json` or on a variant item. A variant's value
+**replaces** the root one whole (no merge), and it is runtime like
+`studyarea`, so a switch shows or hides the bar. objectvision's map.json is
+shared by every variant, so only the `wonenenzorgopdekaart` item carries one.
+
+As the window narrows the logo hides first (once it no longer fits left of the
+centred title), then the whole bar (once the title no longer fits). This is
+measured, not a fixed breakpoint, so a longer title gives way earlier. Logos
+live on the data host under `/logo/`, not in the build.
 
 ### Host per variant
 

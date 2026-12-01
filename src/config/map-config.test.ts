@@ -605,6 +605,49 @@ describe("map.json per-variant pickLayer", () => {
   });
 });
 
+/**
+ * `titlebar`: objectvision's map.json is shared by every variant, so only the
+ * wonenenzorgopdekaart item carries one. A variant's value replaces the root's.
+ */
+describe("map.json titlebar", () => {
+  const BAR = { active: true, title: "Kennemerland & IJmond", logo: "https://example.test/logo.png" };
+
+  it("parses a root titlebar", async () => {
+    stubMapJson({ titlebar: BAR });
+    expect((await loadMapConfig()).titlebar).toEqual(BAR);
+  });
+
+  it("defaults active to false and leaves the bar off when absent", async () => {
+    stubMapJson({ titlebar: { title: "X" } });
+    expect((await loadMapConfig()).titlebar).toEqual({ active: false, title: "X" });
+    stubMapJson({});
+    expect((await loadMapConfig()).titlebar).toBeUndefined();
+  });
+
+  it("keeps a variant's titlebar on its item only", async () => {
+    stubMapJson({ variants: { default: "a", items: [{ id: "a" }, { id: "b", titlebar: BAR }] } });
+    const config = await loadMapConfig();
+    expect(config.titlebar).toBeUndefined();
+    expect(config.variants?.items[1].titlebar).toEqual(BAR);
+    expect(config.variants?.items[0]).not.toHaveProperty("titlebar");
+  });
+
+  it("warns about and drops bad keys", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    stubMapJson({ titlebar: { active: "yes", title: 3, logo: "/l.png" } });
+    expect((await loadMapConfig()).titlebar).toEqual({ active: false, logo: "/l.png" });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('"titlebar.active"'));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('"titlebar.title"'));
+  });
+
+  it("ignores a titlebar that is not an object", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    stubMapJson({ titlebar: true });
+    expect((await loadMapConfig()).titlebar).toBeUndefined();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('invalid "titlebar"'));
+  });
+});
+
 describe("map.json per-variant initial view", () => {
   function projectWith(item: Record<string, unknown>) {
     return {

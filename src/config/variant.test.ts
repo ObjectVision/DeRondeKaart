@@ -9,6 +9,7 @@ import {
   variantsConfig,
   variantPickLayer,
   variantStudyArea,
+  variantTitlebar,
 } from "./variant";
 import type { VariantsConfig } from "./map-config";
 
@@ -238,5 +239,40 @@ describe("variantPickLayer", () => {
     expect(variantPickLayer(undefined)).toBe("b_pick");
     setVariant("a");
     expect(variantPickLayer("root_pick")).toBe("root_pick");
+  });
+});
+
+describe("variantTitlebar", () => {
+  const ROOT = { active: true, title: "Root" };
+  const OWN = { active: true, title: "Kennemerland & IJmond" };
+  const WITH_OVERRIDE: VariantsConfig = {
+    default: "a",
+    items: [
+      { id: "a", label: "A" },
+      { id: "b", label: "B", titlebar: OWN },
+    ],
+  };
+
+  beforeEach(() => {
+    window.history.replaceState({}, "", "/");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    initVariants(undefined);
+    vi.restoreAllMocks();
+  });
+
+  it("returns the root bar for a project without variants", () => {
+    initVariants(undefined);
+    expect(variantTitlebar(ROOT)).toBe(ROOT);
+  });
+
+  it("follows the active variant across a switch", () => {
+    initVariants(WITH_OVERRIDE);
+    expect(variantTitlebar(undefined)).toBeUndefined();
+    expect(variantTitlebar(ROOT)).toBe(ROOT);
+    setVariant("b");
+    expect(variantTitlebar(ROOT)).toBe(OWN);
   });
 });

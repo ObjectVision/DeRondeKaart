@@ -11,7 +11,7 @@ afterEach(cleanup);
 /** The shared chrome geometry, as dialog.tsx spells it. */
 const TOP = "top-13";
 const SM_TOP = "sm:top-15";
-const SM_MAX_H = "sm:max-h-[calc(100vh_-_4.75rem)]";
+const SM_MAX_H = "sm:max-h-[calc(100vh_-_4.75rem_-_var(--titlebar-h,0px))]";
 
 function popup(extra?: string): HTMLElement {
   render(() => (

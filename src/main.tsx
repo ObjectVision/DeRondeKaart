@@ -7,7 +7,13 @@ import {
   standaloneDashboardEnabled,
   toInitialViewState,
 } from '@/config/map-config'
-import { initVariants, setConfigBase, variantPickLayer, variantStudyArea } from '@/config/variant'
+import {
+  initVariants,
+  setConfigBase,
+  variantPickLayer,
+  variantStudyArea,
+  variantTitlebar,
+} from '@/config/variant'
 import { requestedConfigBase, resolveConfigBase } from '@/config/config-source'
 import { dismissSplash } from '@/lib/splash'
 
@@ -64,6 +70,7 @@ async function bootstrap() {
         studyAreaId={variantStudyArea(mapConfig.studyarea)}
         pickLayerId={variantPickLayer(mapConfig.pickLayer)}
         pickLayerRightId={mapConfig.pickLayerRight}
+        titlebar={variantTitlebar(mapConfig.titlebar)}
         streetviewEnabled={mapConfig.streetview ?? false}
         searchbarEnabled={mapConfig.searchbar}
         navigationEnabled={mapConfig.navigation}

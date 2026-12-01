@@ -84,6 +84,8 @@ import { Legend } from "@/components/ui/legend";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/nav-icon";
 import { LiveAnnouncer } from "@/components/ui/live-announcer";
+import { Titlebar } from "@/components/ui/Titlebar";
+import type { TitlebarConfig } from "@/config/map-config";
 import { SearchBar } from "@/components/ui/SearchBar";
 import { Sidebar } from "@/components/ui/sidebar/Sidebar";
 import { SectionToggleBar, type SectionToggle } from "@/components/ui/sidebar/SectionToggleBar";
@@ -135,6 +137,8 @@ interface AppProps {
   pickLayerId?: string;
   /** Pick layer for the right map; falls back to `pickLayerId` when omitted. */
   pickLayerRightId?: string;
+  /** Bar above the map (map.json `titlebar`, per active variant). */
+  titlebar?: TitlebarConfig;
   streetviewEnabled?: boolean;
   searchbarEnabled?: boolean;
   navigationEnabled?: boolean;
@@ -1073,500 +1077,507 @@ function App(rawProps: AppProps): JSX.Element {
         </div>
       }
     >
-      <main id="kaart" class="relative w-full h-full">
-        {/* No skip link (WCAG 2.4.1 Bypass Blocks). Deliberate: the criterion
-            exists to bypass a REPEATED BLOCK of content, and there is none here
-            — only a three-button toolbar stands between the start of the
-            document and the navigation, so a skip link would save at most a few
-            Tab presses while adding a visible control to every first Tab.
+      {/* Column: the optional titlebar in normal flow, the map area below it.
+          Everything in <main> is positioned against <main>, so a bar moves the
+          whole map chrome down with no other change; MapLibre follows its
+          container's resize. */}
+      <div class="flex h-full w-full flex-col">
+        <Titlebar config={props.titlebar} />
+        <main id="kaart" class="relative min-h-0 w-full flex-1">
+          {/* No skip link (WCAG 2.4.1 Bypass Blocks). Deliberate: the criterion
+              exists to bypass a REPEATED BLOCK of content, and there is none here
+              — only a three-button toolbar stands between the start of the
+              document and the navigation, so a skip link would save at most a few
+              Tab presses while adding a visible control to every first Tab.
 
-            The `nav` landmark below is what carries the bypass affordance
-            instead: screen-reader users jump by landmark, which is both faster
-            and available from anywhere in the page. Revisit if the chrome ahead
-            of the navigation ever grows. */}
+              The `nav` landmark below is what carries the bypass affordance
+              instead: screen-reader users jump by landmark, which is both faster
+              and available from anywhere in the page. Revisit if the chrome ahead
+              of the navigation ever grows. */}
 
-        {/* The document's only h1. Visually hidden because the design carries the
-            name as the logo's image alt, which is not a heading — but a page with
-            no h1 gives screen-reader users nothing to orient by (WCAG 1.3.1). */}
-        <h1 class="sr-only">de Ronde kaart</h1>
+          {/* The document's only h1. Visually hidden because the design carries the
+              name as the logo's image alt, which is not a heading — but a page with
+              no h1 gives screen-reader users nothing to orient by (WCAG 1.3.1). */}
+          <h1 class="sr-only">de Ronde kaart</h1>
 
-        {/* Mounted once, here, and written into from anywhere via `announce()`.
-            A live region only speaks when its content changes while it is
-            ALREADY in the document, so it cannot be rendered alongside the
-            message it carries. */}
-        <LiveAnnouncer />
+          {/* Mounted once, here, and written into from anywhere via `announce()`.
+              A live region only speaks when its content changes while it is
+              ALREADY in the document, so it cannot be rendered alongside the
+              message it carries. */}
+          <LiveAnnouncer />
 
-        <div
-          class="absolute inset-0 touch-none"
-          style={
-            comparisonMode()
-              ? { "clip-path": `inset(0 ${100 - sliderPosition()}% 0 0)` }
-              : undefined
-          }
-        >
-          <MapView
-            ref={setMapLeftView}
-            basemapId={basemapId()}
-            style={{ width: "100%", height: "100%" }}
-            viewState={viewState()}
-            onMove={handleMove}
-            onClick={pointer.a.onClick}
-            onMouseMove={pointer.a.onMouseMove}
-            onMouseDown={pointer.a.onMouseDown}
-            onMouseUp={pointer.onMouseUp}
-            onLoad={handleMapLeftLoad}
-            onLabelsReady={handleMapLeftLabelsReady}
-          />
-        </div>
-
-        <Show when={showMapRight()}>
           <div
             class="absolute inset-0 touch-none"
             style={
               comparisonMode()
-                ? { "clip-path": `inset(0 0 0 ${sliderPosition()}%)` }
+                ? { "clip-path": `inset(0 ${100 - sliderPosition()}% 0 0)` }
                 : undefined
             }
           >
             <MapView
-              ref={setMapRightView}
+              ref={setMapLeftView}
               basemapId={basemapId()}
               style={{ width: "100%", height: "100%" }}
               viewState={viewState()}
               onMove={handleMove}
-              onClick={pointer.b.onClick}
-              onMouseMove={pointer.b.onMouseMove}
-              onMouseDown={pointer.b.onMouseDown}
+              onClick={pointer.a.onClick}
+              onMouseMove={pointer.a.onMouseMove}
+              onMouseDown={pointer.a.onMouseDown}
               onMouseUp={pointer.onMouseUp}
-              onLoad={handleMapRightLoad}
-              onLabelsReady={handleMapRightLabelsReady}
+              onLoad={handleMapLeftLoad}
+              onLabelsReady={handleMapLeftLabelsReady}
             />
           </div>
-        </Show>
 
-        <Show when={comparisonMode()}>
-          <ComparisonSlider
-            position={sliderPosition()}
-            onPositionChange={setSliderPosition}
-          />
-        </Show>
-
-        <SearchBar showSearch={searchbar()} />
-
-        <div class="absolute bottom-2 right-2 z-30 flex flex-col items-end gap-2 sm:bottom-4 sm:right-4">
-          {/* Fallback for a nav-less map: with no sidebar there is no toolbar to
-              carry the zoom/search card, so it sits in the corner instead. */}
-          <Show
-            when={!navigation() && (props.mapControls.search || props.mapControls.zoom)}
-          >
-            <MapControls
-              onZoomIn={handleZoomIn}
-              onZoomOut={handleZoomOut}
-              showSearch={props.mapControls.search}
-              showZoom={props.mapControls.zoom}
-              onCommand={handleCommand}
-              onSuggest={handleSuggest}
-              onPick={handlePickLocation}
-              models={models}
-              onDictate={handleDictate}
-              onStopDictation={handleStopDictation}
-            />
-          </Show>
-
-          {/* The right map's legend, in comparison mode. The enclosing column
-              already right-aligns it; it used to share a row with the info
-              button, which now lives in the chrome toolbar beside share. */}
-          <Show when={comparisonMode() && !legendMinimized()}>
-            <Legend
-              entries={mapRightLayers.layerEntries()}
-              hiddenIds={mapRightLayers.hiddenIds()}
-              hiddenRules={mapRightLayers.hiddenRules()}
-              dimmedIds={mapRightLayers.dimmedIds()}
-              layerSteps={mapRightLayers.layerSteps()}
-              playingIds={mapRightLayers.playingIds()}
-              onToggle={mapRightLayers.toggleLayer}
-              onToggleDim={mapRightLayers.toggleDim}
-              onToggleRule={mapRightLayers.toggleRule}
-              onTogglePlay={mapRightLayers.togglePlay}
-              onSetStep={handlersB.setStep}
-              onRemove={(id) => removeFromSide(id, "right")}
-              onOpenMeta={openLayerMeta}
-              onMove={handleMoveToLeft}
-              canMove={(id) => !layerPairs.isPaired(id, "right")}
-              moveDirection="left"
-              onReorder={mapRightLayers.reorderLayer}
-            />
-          </Show>
-        </div>
-
-        {/* Chrome row for a map with navigation disabled — with the sidebar gone,
-            its toolbar copy of these goes too. Not gated on `shareEnabled()`: the
-            info button lives here as well, and must survive a project that turns
-            sharing off. */}
-        <Show when={!navigation()}>
-          <div class="absolute left-2 top-2 z-30 flex items-center gap-2 sm:left-4 sm:top-4">
-            <Show when={shareEnabled()}>
-              <ShareButton />
-            </Show>
-            <MapAttribution
-              autoOpen={props.showHelpOnFirstVisit}
-              contextPage={props.contextPage}
-              showVerschilkaartOnFirstUse={props.showVerschilkaartOnFirstUse}
-              comparisonActive={comparisonMode()}
-            />
-          </div>
-        </Show>
-
-        <Show when={props.combinationsEnabled && combineOpen()}>
-          <CombineLayersDialog
-            open
-            onOpenChange={handleCombineOpenChange}
-            layers={combineDialogLayers()}
-            stepFor={(layerId) => {
-              const editing = editingCombination();
-              return editing
-                ? stepForEdit(editing.def, layerId)
-                : leftLegendLayers().layerSteps().get(layerId);
-            }}
-            initial={editingCombination()?.def}
-            onCreate={handleCreateCombination}
-            onSave={(name, refs, classes) => void handleSaveCombination(name, refs, classes)}
-          />
-        </Show>
-
-        <Show when={shareEnabled()}>
-          <ShareDialog
-            open={shareOpen()}
-            onOpenChange={setShareOpen}
-            entries={shareSide().layerEntries()}
-            hiddenIds={shareSide().hiddenIds()}
-            hiddenRules={shareSide().hiddenRules()}
-            sides={{
-              left: {
-                entries: mapLeftLayers.layerEntries(),
-                hiddenIds: mapLeftLayers.hiddenIds(),
-              },
-              right: {
-                entries: mapRightLayers.layerEntries(),
-                hiddenIds: mapRightLayers.hiddenIds(),
-              },
-            }}
-            basemapId={basemapId()}
-            studyAreaId={props.studyAreaId}
-            filteredStudy={filteredStudy()}
-            annotations={annotationsForExport()}
-            viewState={viewState()}
-            annotRoomId={annotationActive() ? collab.roomId() : null}
-            navExpansion={navExpansion()?.diffFromDefault() ?? {}}
-            title={shareTitle()}
-            subtitle={shareSubtitle()}
-            onTitleChange={setShareTitle}
-            onSubtitleChange={setShareSubtitle}
-          />
-        </Show>
-
-        <Show
-          when={
-            props.chartsPanelEnabled &&
-            !chartsMinimized() &&
-            !annotationActive() &&
-            chartLayerConfig()
-          }
-        >
-          {(config) => (
-            <ChartsPanel
-              config={config()}
-              onClose={handleChartsClose}
-              areaSelectActive={boxSelect.active()}
-              onToggleAreaSelect={pointer.toggleAreaSelect}
-            />
-          )}
-        </Show>
-
-        <Show
-          when={
-            annotationsEnabled() ||
-            (props.chartsPanelEnabled && chartLayerConfig() && chartsMinimized())
-          }
-        >
-          <div
-            class="absolute right-2 top-2 z-30 flex flex-col items-end gap-2 sm:right-4 sm:top-4"
-            style={
-              props.chartsPanelEnabled &&
-              chartLayerConfig() &&
-              !chartsMinimized() &&
-              !annotationActive()
-                ? { right: "calc(min(30rem, 90vw) + 1.5rem)" }
-                : undefined
-            }
-          >
-            <Show when={annotationsEnabled()}>
-              <AnnotationToolbar
-                active={annotationActive()}
-                drawTool={annotationDrawTool()}
-                onSetTool={annotationSetTool}
-                onToggleMode={pointer.toggleAnnotationTool}
-                collabRoomId={collab.roomId()}
-                collabPeers={collab.peers()}
-                collabConnected={collab.connected()}
-              />
-            </Show>
-            <Show
-              when={
-                props.chartsPanelEnabled &&
-                chartLayerConfig() &&
-                chartsMinimized() &&
-                !annotationActive()
+          <Show when={showMapRight()}>
+            <div
+              class="absolute inset-0 touch-none"
+              style={
+                comparisonMode()
+                  ? { "clip-path": `inset(0 0 0 ${sliderPosition()}%)` }
+                  : undefined
               }
             >
-              <div class="flex flex-shrink-0 gap-1 rounded-xl bg-white/95 p-1 shadow-md backdrop-blur-sm">
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  onClick={toggleChartsMinimized}
-                  title="Statistieken tonen"
-                  aria-label="Statistieken tonen"
-                >
-                  <Icon name="monitoring" size={chromeIconSize()} color={chromeIconColor()} />
-                </Button>
-              </div>
-            </Show>
-          </div>
-        </Show>
-
-        <Show when={annotationsVisible() ? annotationSelectedId() : null} keyed>
-          {(selectedId) => (
-            <Show when={selectedAnnotation()}>
-              {(annotation) => (
-                <Show when={annotationPopupPos()}>
-                  {(pos) => (
-                    <AnnotationEditPopup
-                      annotation={annotation()}
-                      x={pos().x}
-                      y={pos().y}
-                      onChange={(patch) => annotations.update(selectedId, patch)}
-                      onRecapture={() =>
-                        annotations.update(selectedId, {
-                          snapshot: annotationCommands.captureSnapshot(),
-                        })
-                      }
-                      onDelete={() => {
-                        annotationSelect(null);
-                        annotations.remove(selectedId);
-                      }}
-                    />
-                  )}
-                </Show>
-              )}
-            </Show>
-          )}
-        </Show>
-
-        <Show when={compare}>
-          {(dashboard) => (
-            <div class="pointer-events-none absolute bottom-2 left-1/2 z-30 flex w-[min(64rem,calc(100vw-2rem))] -translate-x-1/2 flex-col items-center gap-2 sm:bottom-4">
-              <Show when={dashboard().panelOpen() && dashboard().config()}>
-                {(config) => (
-                  <ComparePanel
-                    config={config()}
-                    codeColumn={dashboard().codeColumn()}
-                    onClose={() => dashboard().closePanel()}
-                    onRemove={(slot) => dashboard().removeSlot(slot)}
-                  />
-                )}
-              </Show>
-              <CompareBar
-                onOpen={() => dashboard().openPanel()}
-                onClear={() => dashboard().clearAll()}
+              <MapView
+                ref={setMapRightView}
+                basemapId={basemapId()}
+                style={{ width: "100%", height: "100%" }}
+                viewState={viewState()}
+                onMove={handleMove}
+                onClick={pointer.b.onClick}
+                onMouseMove={pointer.b.onMouseMove}
+                onMouseDown={pointer.b.onMouseDown}
+                onMouseUp={pointer.onMouseUp}
+                onLoad={handleMapRightLoad}
+                onLabelsReady={handleMapRightLabelsReady}
               />
             </div>
-          )}
-        </Show>
+          </Show>
 
-        {/* The `nav` landmark, and how a screen-reader user reaches the layers
-            without tabbing there. Named because a page may hold several
-            navigations and an unnamed one is announced only as "navigation"
-            (WCAG 1.3.1).
-
-            The id stays: it is a stable anchor for a `#hoofdnavigatie` deep link
-            and costs nothing. `tabindex` is gone with the skip link — it existed
-            only so that link could move focus here, and a focusable landmark
-            with no incoming link is just an extra Tab stop. */}
-        <nav
-          id="hoofdnavigatie"
-          aria-label="Kaartlagen en filters"
-          class="pointer-events-none absolute bottom-2 left-2 top-2 z-30 flex flex-col items-start gap-2 sm:bottom-4 sm:left-4 sm:top-4"
-        >
-          <Show when={navigation()}>
-            <Sidebar
-              nav={nav}
-              areaFilter={areaFilter}
-              showFilter={filterAvailable() && !navMinimized()}
-              showNavigation={navAvailable() && !navMinimized()}
-              onClose={toggleNavMinimized}
-              onNavExpansionReady={setNavExpansion}
-              toolbar={
-                <>
-                  <SectionToggleBar orientation="horizontal" toggles={sectionToggles()} />
-                  <Show when={shareEnabled()}>
-                    <ShareButton />
-                  </Show>
-                  {/* Outside the shareEnabled guard: map information must stay
-                      reachable in a project that turns sharing off. */}
-                  <MapAttribution
-                    autoOpen={props.showHelpOnFirstVisit}
-                    contextPage={props.contextPage}
-                    showVerschilkaartOnFirstUse={props.showVerschilkaartOnFirstUse}
-                    comparisonActive={comparisonMode()}
-                  />
-                  <MapControls
-                    orientation="horizontal"
-                    onCommand={handleCommand}
-                    onSuggest={handleSuggest}
-                    onPick={handlePickLocation}
-                    models={models}
-                    onDictate={handleDictate}
-                    onStopDictation={handleStopDictation}
-                    onZoomIn={handleZoomIn}
-                    onZoomOut={handleZoomOut}
-                    showSearch={props.mapControls.search}
-                    showZoom={props.mapControls.zoom}
-                  />
-                </>
-              }
-              showCombinations={showCombinationsTheme()}
-              combinationLeaves={filterLayers.leaves()}
-              onOpenMeta={openLayerMeta}
+          <Show when={comparisonMode()}>
+            <ComparisonSlider
+              position={sliderPosition()}
+              onPositionChange={setSliderPosition}
             />
           </Show>
 
-          <div class="min-h-0 flex-1" aria-hidden />
-          <div class="pointer-events-auto flex max-h-[25vh] min-h-0 flex-shrink flex-col items-start">
+          <SearchBar showSearch={searchbar()} />
+
+          <div class="absolute bottom-2 right-2 z-30 flex flex-col items-end gap-2 sm:bottom-4 sm:right-4">
+            {/* Fallback for a nav-less map: with no sidebar there is no toolbar to
+                carry the zoom/search card, so it sits in the corner instead. */}
             <Show
-              when={!legendMinimized()}
-              fallback={
+              when={!navigation() && (props.mapControls.search || props.mapControls.zoom)}
+            >
+              <MapControls
+                onZoomIn={handleZoomIn}
+                onZoomOut={handleZoomOut}
+                showSearch={props.mapControls.search}
+                showZoom={props.mapControls.zoom}
+                onCommand={handleCommand}
+                onSuggest={handleSuggest}
+                onPick={handlePickLocation}
+                models={models}
+                onDictate={handleDictate}
+                onStopDictation={handleStopDictation}
+              />
+            </Show>
+
+            {/* The right map's legend, in comparison mode. The enclosing column
+                already right-aligns it; it used to share a row with the info
+                button, which now lives in the chrome toolbar beside share. */}
+            <Show when={comparisonMode() && !legendMinimized()}>
+              <Legend
+                entries={mapRightLayers.layerEntries()}
+                hiddenIds={mapRightLayers.hiddenIds()}
+                hiddenRules={mapRightLayers.hiddenRules()}
+                dimmedIds={mapRightLayers.dimmedIds()}
+                layerSteps={mapRightLayers.layerSteps()}
+                playingIds={mapRightLayers.playingIds()}
+                onToggle={mapRightLayers.toggleLayer}
+                onToggleDim={mapRightLayers.toggleDim}
+                onToggleRule={mapRightLayers.toggleRule}
+                onTogglePlay={mapRightLayers.togglePlay}
+                onSetStep={handlersB.setStep}
+                onRemove={(id) => removeFromSide(id, "right")}
+                onOpenMeta={openLayerMeta}
+                onMove={handleMoveToLeft}
+                canMove={(id) => !layerPairs.isPaired(id, "right")}
+                moveDirection="left"
+                onReorder={mapRightLayers.reorderLayer}
+              />
+            </Show>
+          </div>
+
+          {/* Chrome row for a map with navigation disabled — with the sidebar gone,
+              its toolbar copy of these goes too. Not gated on `shareEnabled()`: the
+              info button lives here as well, and must survive a project that turns
+              sharing off. */}
+          <Show when={!navigation()}>
+            <div class="absolute left-2 top-2 z-30 flex items-center gap-2 sm:left-4 sm:top-4">
+              <Show when={shareEnabled()}>
+                <ShareButton />
+              </Show>
+              <MapAttribution
+                autoOpen={props.showHelpOnFirstVisit}
+                contextPage={props.contextPage}
+                showVerschilkaartOnFirstUse={props.showVerschilkaartOnFirstUse}
+                comparisonActive={comparisonMode()}
+              />
+            </div>
+          </Show>
+
+          <Show when={props.combinationsEnabled && combineOpen()}>
+            <CombineLayersDialog
+              open
+              onOpenChange={handleCombineOpenChange}
+              layers={combineDialogLayers()}
+              stepFor={(layerId) => {
+                const editing = editingCombination();
+                return editing
+                  ? stepForEdit(editing.def, layerId)
+                  : leftLegendLayers().layerSteps().get(layerId);
+              }}
+              initial={editingCombination()?.def}
+              onCreate={handleCreateCombination}
+              onSave={(name, refs, classes) => void handleSaveCombination(name, refs, classes)}
+            />
+          </Show>
+
+          <Show when={shareEnabled()}>
+            <ShareDialog
+              open={shareOpen()}
+              onOpenChange={setShareOpen}
+              entries={shareSide().layerEntries()}
+              hiddenIds={shareSide().hiddenIds()}
+              hiddenRules={shareSide().hiddenRules()}
+              sides={{
+                left: {
+                  entries: mapLeftLayers.layerEntries(),
+                  hiddenIds: mapLeftLayers.hiddenIds(),
+                },
+                right: {
+                  entries: mapRightLayers.layerEntries(),
+                  hiddenIds: mapRightLayers.hiddenIds(),
+                },
+              }}
+              basemapId={basemapId()}
+              studyAreaId={props.studyAreaId}
+              filteredStudy={filteredStudy()}
+              annotations={annotationsForExport()}
+              viewState={viewState()}
+              annotRoomId={annotationActive() ? collab.roomId() : null}
+              navExpansion={navExpansion()?.diffFromDefault() ?? {}}
+              title={shareTitle()}
+              subtitle={shareSubtitle()}
+              onTitleChange={setShareTitle}
+              onSubtitleChange={setShareSubtitle}
+            />
+          </Show>
+
+          <Show
+            when={
+              props.chartsPanelEnabled &&
+              !chartsMinimized() &&
+              !annotationActive() &&
+              chartLayerConfig()
+            }
+          >
+            {(config) => (
+              <ChartsPanel
+                config={config()}
+                onClose={handleChartsClose}
+                areaSelectActive={boxSelect.active()}
+                onToggleAreaSelect={pointer.toggleAreaSelect}
+              />
+            )}
+          </Show>
+
+          <Show
+            when={
+              annotationsEnabled() ||
+              (props.chartsPanelEnabled && chartLayerConfig() && chartsMinimized())
+            }
+          >
+            <div
+              class="absolute right-2 top-2 z-30 flex flex-col items-end gap-2 sm:right-4 sm:top-4"
+              style={
+                props.chartsPanelEnabled &&
+                chartLayerConfig() &&
+                !chartsMinimized() &&
+                !annotationActive()
+                  ? { right: "calc(min(30rem, 90vw) + 1.5rem)" }
+                  : undefined
+              }
+            >
+              <Show when={annotationsEnabled()}>
+                <AnnotationToolbar
+                  active={annotationActive()}
+                  drawTool={annotationDrawTool()}
+                  onSetTool={annotationSetTool}
+                  onToggleMode={pointer.toggleAnnotationTool}
+                  collabRoomId={collab.roomId()}
+                  collabPeers={collab.peers()}
+                  collabConnected={collab.connected()}
+                />
+              </Show>
+              <Show
+                when={
+                  props.chartsPanelEnabled &&
+                  chartLayerConfig() &&
+                  chartsMinimized() &&
+                  !annotationActive()
+                }
+              >
                 <div class="flex flex-shrink-0 gap-1 rounded-xl bg-white/95 p-1 shadow-md backdrop-blur-sm">
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    onClick={toggleLegendMinimized}
-                    title="Kaartlagen tonen"
-                    aria-label="Kaartlagen tonen"
+                    onClick={toggleChartsMinimized}
+                    title="Statistieken tonen"
+                    aria-label="Statistieken tonen"
                   >
-                    <Icon
-                      name="legend_toggle"
-                      size={chromeIconSize()}
-                      color={chromeIconColor()}
-                    />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    onClick={() => setBasemapDialogOpen(true)}
-                    title="Referentielagen kiezen"
-                    aria-label="Referentielagen kiezen"
-                  >
-                    <Icon name="map" size={chromeIconSize()} color={chromeIconColor()} />
+                    <Icon name="monitoring" size={chromeIconSize()} color={chromeIconColor()} />
                   </Button>
                 </div>
-              }
-            >
-              <Legend
-                entries={leftLegendLayers().layerEntries()}
-                hiddenIds={leftLegendLayers().hiddenIds()}
-                hiddenRules={leftLegendLayers().hiddenRules()}
-                dimmedIds={leftLegendLayers().dimmedIds()}
-                layerSteps={leftLegendLayers().layerSteps()}
-                playingIds={leftLegendLayers().playingIds()}
-                onToggle={leftLegendLayers().toggleLayer}
-                onToggleDim={leftLegendLayers().toggleDim}
-                onToggleRule={leftLegendLayers().toggleRule}
-                onTogglePlay={leftLegendLayers().togglePlay}
-                onSetStep={leftLegendHandlers().setStep}
-                onRemove={(id) => removeFromSide(id, leftLegendSide())}
+              </Show>
+            </div>
+          </Show>
+
+          <Show when={annotationsVisible() ? annotationSelectedId() : null} keyed>
+            {(selectedId) => (
+              <Show when={selectedAnnotation()}>
+                {(annotation) => (
+                  <Show when={annotationPopupPos()}>
+                    {(pos) => (
+                      <AnnotationEditPopup
+                        annotation={annotation()}
+                        x={pos().x}
+                        y={pos().y}
+                        onChange={(patch) => annotations.update(selectedId, patch)}
+                        onRecapture={() =>
+                          annotations.update(selectedId, {
+                            snapshot: annotationCommands.captureSnapshot(),
+                          })
+                        }
+                        onDelete={() => {
+                          annotationSelect(null);
+                          annotations.remove(selectedId);
+                        }}
+                      />
+                    )}
+                  </Show>
+                )}
+              </Show>
+            )}
+          </Show>
+
+          <Show when={compare}>
+            {(dashboard) => (
+              <div class="pointer-events-none absolute bottom-2 left-1/2 z-30 flex w-[min(64rem,calc(100vw-2rem))] -translate-x-1/2 flex-col items-center gap-2 sm:bottom-4">
+                <Show when={dashboard().panelOpen() && dashboard().config()}>
+                  {(config) => (
+                    <ComparePanel
+                      config={config()}
+                      codeColumn={dashboard().codeColumn()}
+                      onClose={() => dashboard().closePanel()}
+                      onRemove={(slot) => dashboard().removeSlot(slot)}
+                    />
+                  )}
+                </Show>
+                <CompareBar
+                  onOpen={() => dashboard().openPanel()}
+                  onClear={() => dashboard().clearAll()}
+                />
+              </div>
+            )}
+          </Show>
+
+          {/* The `nav` landmark, and how a screen-reader user reaches the layers
+              without tabbing there. Named because a page may hold several
+              navigations and an unnamed one is announced only as "navigation"
+              (WCAG 1.3.1).
+
+              The id stays: it is a stable anchor for a `#hoofdnavigatie` deep link
+              and costs nothing. `tabindex` is gone with the skip link — it existed
+              only so that link could move focus here, and a focusable landmark
+              with no incoming link is just an extra Tab stop. */}
+          <nav
+            id="hoofdnavigatie"
+            aria-label="Kaartlagen en filters"
+            class="pointer-events-none absolute bottom-2 left-2 top-2 z-30 flex flex-col items-start gap-2 sm:bottom-4 sm:left-4 sm:top-4"
+          >
+            <Show when={navigation()}>
+              <Sidebar
+                nav={nav}
+                areaFilter={areaFilter}
+                showFilter={filterAvailable() && !navMinimized()}
+                showNavigation={navAvailable() && !navMinimized()}
+                onClose={toggleNavMinimized}
+                onNavExpansionReady={setNavExpansion}
+                toolbar={
+                  <>
+                    <SectionToggleBar orientation="horizontal" toggles={sectionToggles()} />
+                    <Show when={shareEnabled()}>
+                      <ShareButton />
+                    </Show>
+                    {/* Outside the shareEnabled guard: map information must stay
+                        reachable in a project that turns sharing off. */}
+                    <MapAttribution
+                      autoOpen={props.showHelpOnFirstVisit}
+                      contextPage={props.contextPage}
+                      showVerschilkaartOnFirstUse={props.showVerschilkaartOnFirstUse}
+                      comparisonActive={comparisonMode()}
+                    />
+                    <MapControls
+                      orientation="horizontal"
+                      onCommand={handleCommand}
+                      onSuggest={handleSuggest}
+                      onPick={handlePickLocation}
+                      models={models}
+                      onDictate={handleDictate}
+                      onStopDictation={handleStopDictation}
+                      onZoomIn={handleZoomIn}
+                      onZoomOut={handleZoomOut}
+                      showSearch={props.mapControls.search}
+                      showZoom={props.mapControls.zoom}
+                    />
+                  </>
+                }
+                showCombinations={showCombinationsTheme()}
+                combinationLeaves={filterLayers.leaves()}
                 onOpenMeta={openLayerMeta}
-                onReorder={leftLegendLayers().reorderLayer}
-                onMove={leftLegendUsesMapB() ? handleMoveToLeft : handleMoveToRight}
-                canMove={(id) => !layerPairs.isPaired(id, leftLegendSide())}
-                moveDirection={leftLegendUsesMapB() ? "left" : "right"}
-                moveDisabled={
-                  !leftLegendUsesMapB() && mapLeftLayers.layerEntries().length <= 1
-                }
-                onOpenBasemaps={() => setBasemapDialogOpen(true)}
-                onOpenCombine={
-                  props.combinationsEnabled ? () => setCombineOpen(true) : undefined
-                }
-                canCombine={combinableLayers().length > 0}
-                combineMessage={filterLayers.error() ?? filterLayers.notice()}
-                onDismissCombineMessage={filterLayers.dismissMessages}
-                onClose={toggleLegendMinimized}
-                maxHeightClass="max-h-full"
               />
             </Show>
-          </div>
-        </nav>
 
-        {/* A pick on a `locationinfo` layer opens the Locatie informatie window
-            below instead; everything else (inline templates, PBL) keeps this
-            popup. */}
-        <Show
-          when={
-            popupPoint() && (pickResult() || (streetview() && streetView())) && !locationPick()
-          }
-        >
-          <InfoPopup
-            x={popupPoint()!.x}
-            y={popupPoint()!.y}
-            title={pickResult() ? "Details" : "Street View"}
-            onClose={closePopup}
-            size={
-              pickResult()
-                ? resultUsesPblSummary(pickResult()!, pickEntries())
-                  ? "wide"
-                  : "default"
-                : "compact"
+            <div class="min-h-0 flex-1" aria-hidden />
+            <div class="pointer-events-auto flex max-h-[25vh] min-h-0 flex-shrink flex-col items-start">
+              <Show
+                when={!legendMinimized()}
+                fallback={
+                  <div class="flex flex-shrink-0 gap-1 rounded-xl bg-white/95 p-1 shadow-md backdrop-blur-sm">
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={toggleLegendMinimized}
+                      title="Kaartlagen tonen"
+                      aria-label="Kaartlagen tonen"
+                    >
+                      <Icon
+                        name="legend_toggle"
+                        size={chromeIconSize()}
+                        color={chromeIconColor()}
+                      />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      onClick={() => setBasemapDialogOpen(true)}
+                      title="Referentielagen kiezen"
+                      aria-label="Referentielagen kiezen"
+                    >
+                      <Icon name="map" size={chromeIconSize()} color={chromeIconColor()} />
+                    </Button>
+                  </div>
+                }
+              >
+                <Legend
+                  entries={leftLegendLayers().layerEntries()}
+                  hiddenIds={leftLegendLayers().hiddenIds()}
+                  hiddenRules={leftLegendLayers().hiddenRules()}
+                  dimmedIds={leftLegendLayers().dimmedIds()}
+                  layerSteps={leftLegendLayers().layerSteps()}
+                  playingIds={leftLegendLayers().playingIds()}
+                  onToggle={leftLegendLayers().toggleLayer}
+                  onToggleDim={leftLegendLayers().toggleDim}
+                  onToggleRule={leftLegendLayers().toggleRule}
+                  onTogglePlay={leftLegendLayers().togglePlay}
+                  onSetStep={leftLegendHandlers().setStep}
+                  onRemove={(id) => removeFromSide(id, leftLegendSide())}
+                  onOpenMeta={openLayerMeta}
+                  onReorder={leftLegendLayers().reorderLayer}
+                  onMove={leftLegendUsesMapB() ? handleMoveToLeft : handleMoveToRight}
+                  canMove={(id) => !layerPairs.isPaired(id, leftLegendSide())}
+                  moveDirection={leftLegendUsesMapB() ? "left" : "right"}
+                  moveDisabled={
+                    !leftLegendUsesMapB() && mapLeftLayers.layerEntries().length <= 1
+                  }
+                  onOpenBasemaps={() => setBasemapDialogOpen(true)}
+                  onOpenCombine={
+                    props.combinationsEnabled ? () => setCombineOpen(true) : undefined
+                  }
+                  canCombine={combinableLayers().length > 0}
+                  combineMessage={filterLayers.error() ?? filterLayers.notice()}
+                  onDismissCombineMessage={filterLayers.dismissMessages}
+                  onClose={toggleLegendMinimized}
+                  maxHeightClass="max-h-full"
+                />
+              </Show>
+            </div>
+          </nav>
+
+          {/* A pick on a `locationinfo` layer opens the Locatie informatie window
+              below instead; everything else (inline templates, PBL) keeps this
+              popup. */}
+          <Show
+            when={
+              popupPoint() && (pickResult() || (streetview() && streetView())) && !locationPick()
             }
           >
-            <Show when={pickResult()}>
-              {(result) => (
-                <FeatureInfo result={result()} layerEntries={pickEntries()} embedded />
-              )}
-            </Show>
-            <Show when={streetview() && streetView()}>
-              {(sv) => <StreetView lng={sv().lng} lat={sv().lat} embedded />}
-            </Show>
-          </InfoPopup>
-        </Show>
-
-        <Show when={locationPick() ? pickResult() : null}>
-          {(result) => (
-            <LocationInfoDialog
-              result={result()}
-              layerEntries={pickEntries()}
-              streetView={streetview() ? streetView() : null}
+            <InfoPopup
+              x={popupPoint()!.x}
+              y={popupPoint()!.y}
+              title={pickResult() ? "Details" : "Street View"}
               onClose={closePopup}
-            />
-          )}
-        </Show>
+              size={
+                pickResult()
+                  ? resultUsesPblSummary(pickResult()!, pickEntries())
+                    ? "wide"
+                    : "default"
+                  : "compact"
+              }
+            >
+              <Show when={pickResult()}>
+                {(result) => (
+                  <FeatureInfo result={result()} layerEntries={pickEntries()} embedded />
+                )}
+              </Show>
+              <Show when={streetview() && streetView()}>
+                {(sv) => <StreetView lng={sv().lng} lat={sv().lat} embedded />}
+              </Show>
+            </InfoPopup>
+          </Show>
 
-        <BasemapDialog
-          open={basemapDialogOpen()}
-          onOpenChange={setBasemapDialogOpen}
-          basemapId={basemapId()}
-          onSelect={setBasemap}
-        />
+          <Show when={locationPick() ? pickResult() : null}>
+            {(result) => (
+              <LocationInfoDialog
+                result={result()}
+                layerEntries={pickEntries()}
+                streetView={streetview() ? streetView() : null}
+                onClose={closePopup}
+              />
+            )}
+          </Show>
 
-        <LayerMetaDialog
-          open={metaLayer() !== null}
-          onOpenChange={closeLayerMeta}
-          layer={metaLayer()}
-          onAddLayer={addMetaLayerToLeftMap}
-          isLayerOnMap={isMetaLayerOnLeftMap}
-          onEditCombination={
-            props.combinationsEnabled ? (id) => void openCombinationEditor(id) : undefined
-          }
-        />
-      </main>
+          <BasemapDialog
+            open={basemapDialogOpen()}
+            onOpenChange={setBasemapDialogOpen}
+            basemapId={basemapId()}
+            onSelect={setBasemap}
+          />
+
+          <LayerMetaDialog
+            open={metaLayer() !== null}
+            onOpenChange={closeLayerMeta}
+            layer={metaLayer()}
+            onAddLayer={addMetaLayerToLeftMap}
+            isLayerOnMap={isMetaLayerOnLeftMap}
+            onEditCombination={
+              props.combinationsEnabled ? (id) => void openCombinationEditor(id) : undefined
+            }
+          />
+        </main>
+      </div>
     </Show>
   );
 }
