@@ -157,6 +157,7 @@
   "navigation": true,
   "filterSection": false,
   "navigationSection": true,
+  "layerInfoButton": "checked",
   "mapControls": {
     "search": true,
     "zoom": false,
