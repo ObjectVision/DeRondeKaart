@@ -46,6 +46,13 @@ AREAS = {
     "wzw_zuid_holland": "ZuidHolland",
     "wzw_zeeland": "Zeeland",
     "wzw_hengelo": "Hengelo",
+    "wzw_zaanstad": "Zaanstad",
+}
+
+# Areas whose source is not in SOURCE_DIR: area name -> directory holding
+# studyarea_WZW<name>.geojson.
+SOURCE_DIR_OVERRIDES = {
+    "Zaanstad": HERE / "geojson",
 }
 
 # The opening view is fitted to this map size, in CSS px.
@@ -102,7 +109,7 @@ def main(argv: list[str]) -> int:
     built: list[Path] = []
 
     for variant, name in AREAS.items():
-        source = SOURCE_DIR / f"studyarea_WZW{name}.geojson"
+        source = SOURCE_DIR_OVERRIDES.get(name, SOURCE_DIR) / f"studyarea_WZW{name}.geojson"
         out = OUT_DIR / f"studyarea_WZW{name}.pmtiles"
         center, zoom = opening_view(area_bounds(source))
         if helpers.is_fresh(out, [source]):

@@ -128,6 +128,22 @@
           51.85994
         ],
         "zoom": 10.05
+      },
+      {
+        "id": "wzw_zaanstad",
+        "label": "WoonZorgWijzer Zaanstad",
+        "studyarea": "wzw_studiegebied",
+        "pickLayer": "wijk_klik",
+        "center": [
+          4.76883,
+          52.46898
+        ],
+        "zoom": 11.45,
+        "titlebar": {
+          "active": true,
+          "title": "Zaanstad",
+          "logo": "https://data.derondekaart.nl/logo/logo_advies_bron.png"
+        }
       }
     ]
   },
