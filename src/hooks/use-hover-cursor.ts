@@ -1,4 +1,4 @@
-import { createMemo, type Accessor } from "solid-js";
+import { createEffect, createMemo, onCleanup, type Accessor } from "solid-js";
 import type { MapLayerMouseEvent, MapViewHandle } from "@/components/map/map-view-config";
 import type { LayerEntry } from "./use-map-layers";
 import { buildNativeLayerDefs, expandForMapQueries, isNativeVectorFormat, canHighlight } from "@/layers";
@@ -18,6 +18,10 @@ import type { LayerConfig } from "@/layers";
  *
  * A crosshair while a draw tool is armed outranks this and is applied by App;
  * `drawMode` is checked here so a hover never overwrites it.
+ *
+ * Leaving the map canvas (onto the sidebar, titlebar, a panel) clears both the
+ * cursor and the hover outline: no further `mousemove` arrives once the pointer
+ * is off the canvas, so without this the last hovered feature stays outlined.
  */
 export interface UseHoverCursorResult {
   handleMouseMove: (event: MapLayerMouseEvent) => void;
@@ -111,6 +115,22 @@ export function useHoverCursor(
       onHover(config, hit?.id ?? null);
     }
   }
+
+  // Tracks `mapView()?.map()`, so a map that mounts later (the right pane)
+  // gets the listener as soon as it exists.
+  createEffect(() => {
+    const handle = mapView();
+    const map = handle?.map();
+    if (!map) return;
+
+    const clearOnLeave = () => {
+      if (!handle?.drawMode()) map.getCanvas().style.cursor = "";
+      onHover?.(null, null);
+    };
+
+    map.on("mouseout", clearOnLeave);
+    onCleanup(() => map.off("mouseout", clearOnLeave));
+  });
 
   return { handleMouseMove };
 }
