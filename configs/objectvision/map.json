@@ -144,6 +144,22 @@
           "title": "Zaanstad",
           "logo": "https://data.derondekaart.nl/logo/logo_advies_bron.png"
         }
+      },
+      {
+        "id": "wzw_waardenland_hw",
+        "label": "WoonZorgwijzer 5.0 Plus Waardenland & Hoeksche Waard",
+        "studyarea": "wzw_studiegebied",
+        "pickLayer": "wijk_klik",
+        "center": [
+          4.70532,
+          51.84934
+        ],
+        "zoom": 9.65,
+        "titlebar": {
+          "active": true,
+          "title": "WoonZorgwijzer 5.0 Plus Waardenland & Hoeksche Waard",
+          "logo": "https://data.derondekaart.nl/logo/logo_waardenland.png"
+        }
       }
     ]
   },

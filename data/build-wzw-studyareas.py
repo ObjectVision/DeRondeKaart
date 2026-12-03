@@ -47,12 +47,14 @@ AREAS = {
     "wzw_zeeland": "Zeeland",
     "wzw_hengelo": "Hengelo",
     "wzw_zaanstad": "Zaanstad",
+    "wzw_waardenland_hw": "WaardenlandHoekscheWaard",
 }
 
 # Areas whose source is not in SOURCE_DIR: area name -> directory holding
 # studyarea_WZW<name>.geojson.
 SOURCE_DIR_OVERRIDES = {
     "Zaanstad": HERE / "geojson",
+    "WaardenlandHoekscheWaard": HERE / "geojson",
 }
 
 # The opening view is fitted to this map size, in CSS px.
