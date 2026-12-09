@@ -7159,14 +7159,31 @@
     {
       "id": "streefhuur_0_2026",
       "name": "tot kwaliteitsgrens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261209",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
         "name": "tot kwaliteitsgrens",
         "rules": [
           {
-            "name": "tot 20%",
+            "name": "geen data",
+            "filter": [
+              "==",
+              "class",
+              0
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#ffffff",
+                "outlineColor": "#ffffff",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": "0 - 5%",
             "filter": [
               "==",
               "class",
@@ -7175,15 +7192,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#feebe2",
-                "outlineColor": "#feebe2",
+                "color": "#edf8f1",
+                "outlineColor": "#edf8f1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "20% tot 40%",
+            "name": "5 - 10%",
             "filter": [
               "==",
               "class",
@@ -7192,15 +7209,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#fbb4b9",
-                "outlineColor": "#fbb4b9",
+                "color": "#c7e5d1",
+                "outlineColor": "#c7e5d1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "40% tot 60%",
+            "name": "10 - 15%",
             "filter": [
               "==",
               "class",
@@ -7209,15 +7226,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#f768a1",
-                "outlineColor": "#f768a1",
+                "color": "#98c9a6",
+                "outlineColor": "#98c9a6",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "60% tot 80%",
+            "name": "15 - 20%",
             "filter": [
               "==",
               "class",
@@ -7226,15 +7243,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#c51b8a",
-                "outlineColor": "#c51b8a",
+                "color": "#68a579",
+                "outlineColor": "#68a579",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "meer dan 80%",
+            "name": "20 - 25%",
             "filter": [
               "==",
               "class",
@@ -7243,8 +7260,25 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#7a0177",
-                "outlineColor": "#7a0177",
+                "color": "#3e8252",
+                "outlineColor": "#3e8252",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": ">= 25%",
+            "filter": [
+              "==",
+              "class",
+              6
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#1b5e2e",
+                "outlineColor": "#1b5e2e",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
@@ -7259,19 +7293,36 @@
         "template": "<div><b>tot kwaliteitsgrens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_0",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_0.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_0.cog.tif?v=20261209"
     },
     {
       "id": "streefhuur_1_2026",
       "name": "tot lage aftoppingsgrens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261209",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
         "name": "tot lage aftoppingsgrens",
         "rules": [
           {
-            "name": "tot 20%",
+            "name": "geen data",
+            "filter": [
+              "==",
+              "class",
+              0
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#ffffff",
+                "outlineColor": "#ffffff",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": "0 - 10%",
             "filter": [
               "==",
               "class",
@@ -7280,15 +7331,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#feebe2",
-                "outlineColor": "#feebe2",
+                "color": "#edf8f1",
+                "outlineColor": "#edf8f1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "20% tot 40%",
+            "name": "10 - 20%",
             "filter": [
               "==",
               "class",
@@ -7297,15 +7348,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#fbb4b9",
-                "outlineColor": "#fbb4b9",
+                "color": "#c7e5d1",
+                "outlineColor": "#c7e5d1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "40% tot 60%",
+            "name": "20 - 30%",
             "filter": [
               "==",
               "class",
@@ -7314,15 +7365,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#f768a1",
-                "outlineColor": "#f768a1",
+                "color": "#98c9a6",
+                "outlineColor": "#98c9a6",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "60% tot 80%",
+            "name": "30 - 40%",
             "filter": [
               "==",
               "class",
@@ -7331,15 +7382,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#c51b8a",
-                "outlineColor": "#c51b8a",
+                "color": "#68a579",
+                "outlineColor": "#68a579",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "meer dan 80%",
+            "name": "40 - 50%",
             "filter": [
               "==",
               "class",
@@ -7348,8 +7399,25 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#7a0177",
-                "outlineColor": "#7a0177",
+                "color": "#3e8252",
+                "outlineColor": "#3e8252",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": ">= 50%",
+            "filter": [
+              "==",
+              "class",
+              6
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#1b5e2e",
+                "outlineColor": "#1b5e2e",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
@@ -7364,19 +7432,36 @@
         "template": "<div><b>tot lage aftoppingsgrens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_1",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_1.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_1.cog.tif?v=20261209"
     },
     {
       "id": "streefhuur_2_2026",
       "name": "tot hoge aftoppingsgrens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261209",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
         "name": "tot hoge aftoppingsgrens",
         "rules": [
           {
-            "name": "tot 20%",
+            "name": "geen data",
+            "filter": [
+              "==",
+              "class",
+              0
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#ffffff",
+                "outlineColor": "#ffffff",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": "0 - 10%",
             "filter": [
               "==",
               "class",
@@ -7385,15 +7470,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#feebe2",
-                "outlineColor": "#feebe2",
+                "color": "#edf8f1",
+                "outlineColor": "#edf8f1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "20% tot 40%",
+            "name": "10 - 20%",
             "filter": [
               "==",
               "class",
@@ -7402,15 +7487,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#fbb4b9",
-                "outlineColor": "#fbb4b9",
+                "color": "#c7e5d1",
+                "outlineColor": "#c7e5d1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "40% tot 60%",
+            "name": "20 - 30%",
             "filter": [
               "==",
               "class",
@@ -7419,15 +7504,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#f768a1",
-                "outlineColor": "#f768a1",
+                "color": "#98c9a6",
+                "outlineColor": "#98c9a6",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "60% tot 80%",
+            "name": "30 - 40%",
             "filter": [
               "==",
               "class",
@@ -7436,15 +7521,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#c51b8a",
-                "outlineColor": "#c51b8a",
+                "color": "#68a579",
+                "outlineColor": "#68a579",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "meer dan 80%",
+            "name": "40 - 50%",
             "filter": [
               "==",
               "class",
@@ -7453,8 +7538,25 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#7a0177",
-                "outlineColor": "#7a0177",
+                "color": "#3e8252",
+                "outlineColor": "#3e8252",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": ">= 50%",
+            "filter": [
+              "==",
+              "class",
+              6
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#1b5e2e",
+                "outlineColor": "#1b5e2e",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
@@ -7469,19 +7571,36 @@
         "template": "<div><b>tot hoge aftoppingsgrens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_2",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_2.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_2.cog.tif?v=20261209"
     },
     {
       "id": "streefhuur_3_2026",
       "name": "tot liberalisatiegrens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261209",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
         "name": "tot liberalisatiegrens",
         "rules": [
           {
-            "name": "tot 20%",
+            "name": "geen data",
+            "filter": [
+              "==",
+              "class",
+              0
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#ffffff",
+                "outlineColor": "#ffffff",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": "0 - 10%",
             "filter": [
               "==",
               "class",
@@ -7490,15 +7609,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#feebe2",
-                "outlineColor": "#feebe2",
+                "color": "#edf8f1",
+                "outlineColor": "#edf8f1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "20% tot 40%",
+            "name": "10 - 20%",
             "filter": [
               "==",
               "class",
@@ -7507,15 +7626,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#fbb4b9",
-                "outlineColor": "#fbb4b9",
+                "color": "#c7e5d1",
+                "outlineColor": "#c7e5d1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "40% tot 60%",
+            "name": "20 - 30%",
             "filter": [
               "==",
               "class",
@@ -7524,15 +7643,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#f768a1",
-                "outlineColor": "#f768a1",
+                "color": "#98c9a6",
+                "outlineColor": "#98c9a6",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "60% tot 80%",
+            "name": "30 - 40%",
             "filter": [
               "==",
               "class",
@@ -7541,15 +7660,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#c51b8a",
-                "outlineColor": "#c51b8a",
+                "color": "#68a579",
+                "outlineColor": "#68a579",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "meer dan 80%",
+            "name": "40 - 50%",
             "filter": [
               "==",
               "class",
@@ -7558,8 +7677,25 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#7a0177",
-                "outlineColor": "#7a0177",
+                "color": "#3e8252",
+                "outlineColor": "#3e8252",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": ">= 50%",
+            "filter": [
+              "==",
+              "class",
+              6
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#1b5e2e",
+                "outlineColor": "#1b5e2e",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
@@ -7574,19 +7710,36 @@
         "template": "<div><b>tot liberalisatiegrens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_3",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_3.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_3.cog.tif?v=20261209"
     },
     {
       "id": "streefhuur_4_2026",
       "name": "boven niet-daeb grens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261209",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
         "name": "boven niet-daeb grens",
         "rules": [
           {
-            "name": "tot 20%",
+            "name": "geen data",
+            "filter": [
+              "==",
+              "class",
+              0
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#ffffff",
+                "outlineColor": "#ffffff",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": "0 - 10%",
             "filter": [
               "==",
               "class",
@@ -7595,15 +7748,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#feebe2",
-                "outlineColor": "#feebe2",
+                "color": "#edf8f1",
+                "outlineColor": "#edf8f1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "20% tot 40%",
+            "name": "10 - 20%",
             "filter": [
               "==",
               "class",
@@ -7612,15 +7765,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#fbb4b9",
-                "outlineColor": "#fbb4b9",
+                "color": "#c7e5d1",
+                "outlineColor": "#c7e5d1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "40% tot 60%",
+            "name": "20 - 30%",
             "filter": [
               "==",
               "class",
@@ -7629,15 +7782,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#f768a1",
-                "outlineColor": "#f768a1",
+                "color": "#98c9a6",
+                "outlineColor": "#98c9a6",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "60% tot 80%",
+            "name": "30 - 40%",
             "filter": [
               "==",
               "class",
@@ -7646,15 +7799,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#c51b8a",
-                "outlineColor": "#c51b8a",
+                "color": "#68a579",
+                "outlineColor": "#68a579",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "meer dan 80%",
+            "name": "40 - 50%",
             "filter": [
               "==",
               "class",
@@ -7663,8 +7816,25 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#7a0177",
-                "outlineColor": "#7a0177",
+                "color": "#3e8252",
+                "outlineColor": "#3e8252",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": ">= 50%",
+            "filter": [
+              "==",
+              "class",
+              6
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#1b5e2e",
+                "outlineColor": "#1b5e2e",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
@@ -7679,19 +7849,36 @@
         "template": "<div><b>boven niet-daeb grens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_4",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_4.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_4.cog.tif?v=20261209"
     },
     {
       "id": "streefhuur_5_2026",
       "name": "boven liberalisatie grens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261209",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
         "name": "boven liberalisatie grens",
         "rules": [
           {
-            "name": "tot 20%",
+            "name": "geen data",
+            "filter": [
+              "==",
+              "class",
+              0
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#ffffff",
+                "outlineColor": "#ffffff",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": "0 - 5%",
             "filter": [
               "==",
               "class",
@@ -7700,15 +7887,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#feebe2",
-                "outlineColor": "#feebe2",
+                "color": "#edf8f1",
+                "outlineColor": "#edf8f1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "20% tot 40%",
+            "name": "5 - 10%",
             "filter": [
               "==",
               "class",
@@ -7717,15 +7904,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#fbb4b9",
-                "outlineColor": "#fbb4b9",
+                "color": "#c7e5d1",
+                "outlineColor": "#c7e5d1",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "40% tot 60%",
+            "name": "10 - 15%",
             "filter": [
               "==",
               "class",
@@ -7734,15 +7921,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#f768a1",
-                "outlineColor": "#f768a1",
+                "color": "#98c9a6",
+                "outlineColor": "#98c9a6",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "60% tot 80%",
+            "name": "15 - 20%",
             "filter": [
               "==",
               "class",
@@ -7751,15 +7938,15 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#c51b8a",
-                "outlineColor": "#c51b8a",
+                "color": "#68a579",
+                "outlineColor": "#68a579",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
             ]
           },
           {
-            "name": "meer dan 80%",
+            "name": "20 - 25%",
             "filter": [
               "==",
               "class",
@@ -7768,8 +7955,25 @@
             "symbolizers": [
               {
                 "kind": "Fill",
-                "color": "#7a0177",
-                "outlineColor": "#7a0177",
+                "color": "#3e8252",
+                "outlineColor": "#3e8252",
+                "outlineWidth": 3,
+                "outlineOpacity": 1
+              }
+            ]
+          },
+          {
+            "name": ">= 25%",
+            "filter": [
+              "==",
+              "class",
+              6
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#1b5e2e",
+                "outlineColor": "#1b5e2e",
                 "outlineWidth": 3,
                 "outlineOpacity": 1
               }
@@ -7784,7 +7988,7 @@
         "template": "<div><b>boven liberalisatie grens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_5",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_5.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_5.cog.tif?v=20261209"
     },
     {
       "id": "bouwjaar_lb_2026",

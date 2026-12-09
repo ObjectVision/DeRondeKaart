@@ -12,7 +12,10 @@ Two PMTiles archives and their ``filterRaster`` companions in ``cog/comparison``
         COGs    corp_<naam>_2026.cog.tif, one per styled attribute
 
     streefhuur_lb_2026.pmtiles    layers ``streefhuur_0`` .. ``streefhuur_5``, z0-14
-        source  tif/streefhuur_<i>.tif  (5 m class rasters, classes 1-5, 255 = nodata)
+        source  tif/streefhuur_<i>.tif  (5 m class rasters, classes 1-6, 255 = nodata)
+                classes are 10% steps for streefhuur_1..4 and 5% steps for
+                streefhuur_0 and _5 (class 6 = open top bin); the labels and
+                colours live in layers.json, not here
         COGs    streefhuur_<i>.cog.tif
 
 Corporaties
