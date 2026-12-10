@@ -12,14 +12,44 @@
         "expanded": true,
         "children": [
           {
-            "id": "veerkracht_limburg",
-            "label": "veerkracht tov NL",
+            "id": "vkr_veerkracht_2026",
+            "label": "veerkrachtkaart",
             "a": false,
             "b": false
           },
           {
-            "id": "focus_limburg",
-            "label": "focus tov NL",
+            "id": "vkr_focus_2026",
+            "label": "focuskaart",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "vkr_kwetsbaar_2026",
+            "label": "verdeling kwetsbare bewoners",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "vkr_kwetsbaar_ontw_2026",
+            "label": "ontwikkeling kwetsbare bewoners",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "vkr_overlast_2026",
+            "label": "overlast en onveiligheid t.o.v. NL",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "vkr_overlast_ontw_2026",
+            "label": "ontwikkeling overlast en onveiligheid",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "vkr_corporatie_2026",
+            "label": "aandeel corporatiebezit",
             "a": false,
             "b": false
           }
