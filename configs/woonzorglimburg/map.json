@@ -40,7 +40,7 @@
     "needleGlue": "https://data.woonzorglimburg.nl/models/needle2/needle.js",
     "voskModel": "https://data.woonzorglimburg.nl/models/vosk-nl/vosk-model-small-nl-0.22.tar.gz"
   },
-  "combinations": true,
+  "combinations": false,
   "annotations": true,
   "layerInfoButton": "checked",
   "clickMarker": {
