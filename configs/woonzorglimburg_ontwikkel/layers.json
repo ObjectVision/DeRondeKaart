@@ -3200,7 +3200,7 @@
         "toelichting": "https://data.woonzorglimburg.nl/meta/veerkracht_limburg_toelichting.html",
         "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/veerkracht_limburg_aannames_en_onzekerheden.html"
       },
-      "source": "https://data.woonzorglimburg.nl/pmtiles/corp_bezit_2026.pmtiles?v=20261211",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/corp_bezit_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -3300,7 +3300,7 @@
         "template": "<div><b>aandeel corporatiebezit: [[ corp_bezit_pct ]]%</b><br>woningen: [[ nr_woningen ]], waarvan corporatie: [[ nr_corp ]]</div>"
       },
       "sourceLayer": "corp_bezit_2026",
-      "filterRaster": "https://data.woonzorglimburg.nl/cog/comparison/vkr_corporatie_lijstwerk_2026.cog.tif?v=20261211"
+      "filterRaster": "https://data.woonzorglimburg.nl/cog/comparison/vkr_corporatie_lijstwerk_2026.cog.tif?v=2026121102"
     },
     {
       "id": "Sociaal_dominante_klasse",
@@ -7216,7 +7216,7 @@
     {
       "id": "corp_bat_2026",
       "name": "BAT score",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -7333,12 +7333,12 @@
         "template": "<div><b>BAT score: [[ bat_score ]]</b></div>"
       },
       "sourceLayer": "corporaties_lb_2026",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_bat_2026.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_bat_2026.cog.tif?v=2026121102"
     },
     {
       "id": "corp_mutatiegraad_2026",
       "name": "Mutatiegraad",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -7470,12 +7470,12 @@
         "template": "<div><b>Mutatiegraad: [[ mutatiegraad ]]%</b></div>"
       },
       "sourceLayer": "corporaties_lb_2026",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_mutatiegraad_2026.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_mutatiegraad_2026.cog.tif?v=2026121102"
     },
     {
       "id": "corp_senioren_2026",
       "name": "Seniorenbeleid",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -7524,12 +7524,12 @@
         "template": "<div><b>Seniorenbeleid: [[ senioren ]]</b></div>"
       },
       "sourceLayer": "corporaties_lb_2026",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_senioren_2026.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_senioren_2026.cog.tif?v=2026121102"
     },
     {
       "id": "corp_ouderen_met_indicatie_2026",
       "name": "Ouderen met indicatie",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -7578,12 +7578,12 @@
         "template": "<div><b>Ouderen met indicatie: [[ ouderen_met_indicatie ]]</b></div>"
       },
       "sourceLayer": "corporaties_lb_2026",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_ouderen_met_indicatie_2026.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_ouderen_met_indicatie_2026.cog.tif?v=2026121102"
     },
     {
       "id": "corp_aandachtsgroepen_2026",
       "name": "Aandachtsgroepenbeleid",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -7632,12 +7632,12 @@
         "template": "<div><b>Aandachtsgroepenbeleid: [[ aandachtsgroepen ]]</b></div>"
       },
       "sourceLayer": "corporaties_lb_2026",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_aandachtsgroepen_2026.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_aandachtsgroepen_2026.cog.tif?v=2026121102"
     },
     {
       "id": "corp_inpandige_gemsch_ruimte_2026",
       "name": "Gemeenschappelijke ruimte",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -7686,12 +7686,12 @@
         "template": "<div><b>Gemeenschappelijke ruimte: [[ inpandige_gemsch_ruimte ]]</b></div>"
       },
       "sourceLayer": "corporaties_lb_2026",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_inpandige_gemsch_ruimte_2026.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_inpandige_gemsch_ruimte_2026.cog.tif?v=2026121102"
     },
     {
       "id": "corp_corporatie_2026",
       "name": "Corporatie",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=20261126",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -8012,12 +8012,12 @@
         "template": "<div><b>Corporatie: [[ corporatie ]]</b></div>"
       },
       "sourceLayer": "corporaties_lb_2026",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_corporatie_2026.cog.tif?v=20261126"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/corp_corporatie_2026.cog.tif?v=2026121102"
     },
     {
       "id": "streefhuur_0_2026",
       "name": "tot kwaliteitsgrens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261211",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -8151,12 +8151,12 @@
         "template": "<div><b>tot kwaliteitsgrens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_0",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_0.cog.tif?v=20261211"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_0.cog.tif?v=2026121102"
     },
     {
       "id": "streefhuur_1_2026",
       "name": "tot lage aftoppingsgrens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261211",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -8290,12 +8290,12 @@
         "template": "<div><b>tot lage aftoppingsgrens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_1",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_1.cog.tif?v=20261211"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_1.cog.tif?v=2026121102"
     },
     {
       "id": "streefhuur_2_2026",
       "name": "tot hoge aftoppingsgrens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261211",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -8429,12 +8429,12 @@
         "template": "<div><b>tot hoge aftoppingsgrens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_2",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_2.cog.tif?v=20261211"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_2.cog.tif?v=2026121102"
     },
     {
       "id": "streefhuur_3_2026",
       "name": "tot liberalisatiegrens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261211",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -8568,12 +8568,12 @@
         "template": "<div><b>tot liberalisatiegrens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_3",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_3.cog.tif?v=20261211"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_3.cog.tif?v=2026121102"
     },
     {
       "id": "streefhuur_4_2026",
       "name": "boven niet-daeb grens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261211",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -8707,12 +8707,12 @@
         "template": "<div><b>boven niet-daeb grens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_4",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_4.cog.tif?v=20261211"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_4.cog.tif?v=2026121102"
     },
     {
       "id": "streefhuur_5_2026",
       "name": "boven liberalisatie grens",
-      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=20261211",
+      "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026121102",
       "format": "pmtiles",
       "geometryType": "polygon",
       "geostyler": {
@@ -8846,7 +8846,7 @@
         "template": "<div><b>boven liberalisatie grens: [[ class ]]</b></div>"
       },
       "sourceLayer": "streefhuur_5",
-      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_5.cog.tif?v=20261211"
+      "filterRaster": "https://dataontwikkel.woonzorglimburg.nl/cog/comparison/streefhuur_5.cog.tif?v=2026121102"
     },
     {
       "id": "bouwjaar_lb_2026",

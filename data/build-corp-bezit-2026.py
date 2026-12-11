@@ -19,6 +19,10 @@ the same five classes as ``k_corp`` (upper bound included):
 
 ``-9`` stays ``-9``: no rule matches it and the COG burner skips it.
 
+Only ``FIELDS`` are exported. Any other source attribute -- in particular the
+streefhuur classes -- is dropped while staging, and the build stops if a
+``streefhuur*`` field would still reach the archive.
+
 The helpers (interpreter lookup, grid reference, upload with ``.prev``) come
 from ``build-veerkracht-2026.py``; the COG uses the same grid reference.
 
@@ -54,6 +58,11 @@ LAYER_ID = "vkr_corporatie_lijstwerk_2026"  # layers.json id = COG name
 CLASS_FIELD = "k_corp"
 NO_DATA = -9
 
+# the only attributes that are published (pmtiles, COG); everything else in the
+# source is dropped. Streefhuur classes must never reach the public data host.
+FIELDS = ["id", "corp_bezit_pct", "nr_woningen", "nr_corp", CLASS_FIELD]
+FORBIDDEN_PREFIX = "streefhuur"
+
 # upper bounds (inclusive) of classes 1-4; everything above is class 5
 BREAKS = [10, 30, 60, 80]
 
@@ -74,6 +83,7 @@ def stage(source: Path) -> None:
     features = data.get("features", [])
     if not any(f.lower() == "corp_bezit_pct" for f in (features[0].get("properties") or {})):
         raise SystemExit(f"error: {source} does not look like a corporatiebezit export (no corp_bezit_pct)")
+    dropped = sorted({k.lower() for f in features for k in (f.get("properties") or {})} - set(FIELDS))
     kept = []
     counts: dict[int, int] = {}
     for feature in features:
@@ -83,6 +93,8 @@ def stage(source: Path) -> None:
         pct = props.get("corp_bezit_pct")
         k = classify(pct)
         counts[k] = counts.get(k, 0) + 1
+        # only the fields in FIELDS leave this script; anything else in the source
+        # (e.g. streefhuur classes) is dropped
         feature["properties"] = {
             "id": props.get("id"),
             "corp_bezit_pct": NO_DATA if k == NO_DATA else round(pct, 1),
@@ -90,9 +102,15 @@ def stage(source: Path) -> None:
             "nr_corp": props.get("nr_corp"),
             CLASS_FIELD: k,
         }
+        assert list(feature["properties"]) == FIELDS
         kept.append(feature)
     vkr.log(f"  {len(features):,} features, {len(features) - len(kept):,} without geometry dropped; "
             "classes " + ", ".join(f"{k}: {n:,}" for k, n in sorted(counts.items())))
+    if dropped:
+        vkr.log(f"  source fields not exported: {', '.join(dropped)}")
+    leaked = {k for f in kept for k in f["properties"] if k.startswith(FORBIDDEN_PREFIX)}
+    if leaked:
+        raise SystemExit(f"error: streefhuur field(s) {sorted(leaked)} would be exported")
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     out = {"type": "FeatureCollection", "name": LAYER, "crs": data.get("crs"), "features": kept}
     STAGED.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
