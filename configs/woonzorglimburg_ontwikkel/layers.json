@@ -3194,6 +3194,115 @@
       "filterRaster": "https://data.woonzorglimburg.nl/cog/comparison/vkr_corporatie_2026.cog.tif?v=20261210"
     },
     {
+      "id": "vkr_corporatie_lijstwerk_2026",
+      "name": "aandeel corporatiebezit lijstwerk",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/veerkracht_limburg_toelichting.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/veerkracht_limburg_aannames_en_onzekerheden.html"
+      },
+      "source": "https://data.woonzorglimburg.nl/pmtiles/corp_bezit_2026.pmtiles?v=20261211",
+      "format": "pmtiles",
+      "geometryType": "polygon",
+      "geostyler": {
+        "name": "aandeel corporatiebezit lijstwerk",
+        "rules": [
+          {
+            "name": "10% of minder",
+            "filter": [
+              "==",
+              "k_corp",
+              1
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#20cc10",
+                "outlineColor": "black",
+                "outlineWidth": 0,
+                "outlineOpacity": 0
+              }
+            ]
+          },
+          {
+            "name": "10 tot 30%",
+            "filter": [
+              "==",
+              "k_corp",
+              2
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#31de82",
+                "outlineColor": "black",
+                "outlineWidth": 0,
+                "outlineOpacity": 0
+              }
+            ]
+          },
+          {
+            "name": "30 tot 60%",
+            "filter": [
+              "==",
+              "k_corp",
+              3
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#00f2f2",
+                "outlineColor": "black",
+                "outlineWidth": 0,
+                "outlineOpacity": 0
+              }
+            ]
+          },
+          {
+            "name": "60 tot 80%",
+            "filter": [
+              "==",
+              "k_corp",
+              4
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#3282ed",
+                "outlineColor": "black",
+                "outlineWidth": 0,
+                "outlineOpacity": 0
+              }
+            ]
+          },
+          {
+            "name": "meer dan 80%",
+            "filter": [
+              "==",
+              "k_corp",
+              5
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#0220e3",
+                "outlineColor": "black",
+                "outlineWidth": 0,
+                "outlineOpacity": 0
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "opacity": 0.8
+      },
+      "featureinfo": {
+        "template": "<div><b>aandeel corporatiebezit: [[ corp_bezit_pct ]]%</b><br>woningen: [[ nr_woningen ]], waarvan corporatie: [[ nr_corp ]]</div>"
+      },
+      "sourceLayer": "corp_bezit_2026",
+      "filterRaster": "https://data.woonzorglimburg.nl/cog/comparison/vkr_corporatie_lijstwerk_2026.cog.tif?v=20261211"
+    },
+    {
       "id": "Sociaal_dominante_klasse",
       "name": "Sociaal dominante klasse",
       "meta": {

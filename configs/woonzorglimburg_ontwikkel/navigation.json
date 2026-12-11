@@ -52,6 +52,12 @@
             "label": "aandeel corporatiebezit",
             "a": false,
             "b": false
+          },
+          {
+            "id": "vkr_corporatie_lijstwerk_2026",
+            "label": "aandeel corporatiebezit lijstwerk",
+            "a": false,
+            "b": false
           }
         ]
       },
