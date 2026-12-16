@@ -11,25 +11,23 @@
       file's header explains why a local copy exists at all; only the base URL
       differs here.
 
-      The markup and script list below are VERIFIED against PBL's published
-      2026 page: they match it exactly, bar our own two scripts above and
-      iframeResizer.contentWindow.min.js, which is PBL's embedding helper and
-      rightly omitted. (This file began as an unverified copy of the 2024 page,
-      written while /startanalyse/2026/ still answered 404. It turned out to be
-      correct — their 2026 bundle is byte-identical to 2024's apart from the
-      gemeente CSV filename.)
+      The markup and script list below must match PBL's published 2026 page
+      (https://infographics.pbl.nl/startanalyse/2026/samenvatting/), bar our own
+      two scripts above, iframeResizer.contentWindow.min.js (PBL's embedding
+      helper, rightly omitted) and their trailing inline kaartenbak_init()
+      (pbl-buurt-select.js makes that call).
 
-      WHAT IS MISSING IS PBL'S DATA, NOT THEIR CODE. Every path under
-      /startanalyse/2026/samenvatting/assets/data/ answers 404 — the gemeente
-      table, the gemeente and buurt polygons, the point sources — while the
-      2024 equivalents are served. Their own 2026 page is therefore as empty as
-      this mirror of it: the gemeente dropdown never fills and nothing can be
-      selected, by us or by hand.
+      PBL CHANGES THAT LIST, AND A MISSING SCRIPT FAILS ONLY ONE TAB. In Dec 2026
+      they moved the LT bron (TEO/WKO) and MT bron (geothermie) contours to
+      PMTiles and added js/thirdparty/pmtiles.js. Without it, tab_mtbron.js's
+      get_pmtiles_archive() throws "pmtiles is not defined": the rest of the
+      viewer works, but the LT bron tab shows a "-" title over an empty map.
+      When a tab misbehaves here but not on PBL's own page, diff the <script>
+      tags first.
 
-      The app does not frame this page while that is true. pblYearPublished()
-      in src/lib/pbl-summary.ts asks for the gemeente table and shows a "not yet
-      published" message instead, so the day PBL uploads the data this starts
-      working on its own, with no code change.
+      If PBL ever takes a year's data offline again, pblYearPublished() in
+      src/lib/pbl-summary.ts notices (it asks for the gemeente table) and shows a
+      "not yet published" message instead of framing an empty viewer.
     -->
     <!-- Our own two scripts are external rather than inline so the server's
          `script-src 'self'` covers them without 'unsafe-inline' or a sha256 hash
@@ -52,6 +50,7 @@
     <script src="js/thirdparty/leaflet.js"></script>
     <script src="js/thirdparty/leaflet_vectorgrid_msie.js"></script>
     <script src="js/thirdparty/leaflet_snogylop.js"></script>
+    <script src="js/thirdparty/pmtiles.js"></script>
     <script src="js/thirdparty/turf.min.js"></script>
     <script src="js/thirdparty/oms.js"></script>
     <link rel="stylesheet" href="css/handmatig.css">
