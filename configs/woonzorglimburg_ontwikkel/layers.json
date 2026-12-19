@@ -9318,6 +9318,166 @@
       "filterRaster": "https://data.woonzorglimburg.nl/cog/comparison/pandtype_lb_2026.cog.tif"
     },
     {
+      "id": "woninggrootte_lb_2026",
+      "name": "woninggrootte",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/woninggrootte_lb_2026.pmtiles?v=2026121901",
+      "format": "pmtiles",
+      "sourceLayer": "woninggrootte_lb_2026",
+      "geometryType": "polygon",
+      "geostyler": {
+        "name": "woninggrootte",
+        "rules": [
+          {
+            "name": "tot 60 m²",
+            "filter": [
+              "==",
+              "k_opp",
+              1
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#0f9bd7",
+                "outlineWidth": 0,
+                "paint": {
+                  "fill-outline-color": [
+                    "step",
+                    [
+                      "zoom"
+                    ],
+                    "transparent",
+                    11,
+                    "#0f9bd7",
+                    14,
+                    "transparent"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "60 tot 80 m²",
+            "filter": [
+              "==",
+              "k_opp",
+              2
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#bde26f",
+                "outlineWidth": 0,
+                "paint": {
+                  "fill-outline-color": [
+                    "step",
+                    [
+                      "zoom"
+                    ],
+                    "transparent",
+                    11,
+                    "#bde26f",
+                    14,
+                    "transparent"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "80 tot 100 m²",
+            "filter": [
+              "==",
+              "k_opp",
+              3
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#fbd04f",
+                "outlineWidth": 0,
+                "paint": {
+                  "fill-outline-color": [
+                    "step",
+                    [
+                      "zoom"
+                    ],
+                    "transparent",
+                    11,
+                    "#fbd04f",
+                    14,
+                    "transparent"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "100 tot 150 m²",
+            "filter": [
+              "==",
+              "k_opp",
+              4
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#b5d9ef",
+                "outlineWidth": 0,
+                "paint": {
+                  "fill-outline-color": [
+                    "step",
+                    [
+                      "zoom"
+                    ],
+                    "transparent",
+                    11,
+                    "#b5d9ef",
+                    14,
+                    "transparent"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "name": "150 m² en meer",
+            "filter": [
+              "==",
+              "k_opp",
+              5
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#ef5b5b",
+                "outlineWidth": 0,
+                "paint": {
+                  "fill-outline-color": [
+                    "step",
+                    [
+                      "zoom"
+                    ],
+                    "transparent",
+                    11,
+                    "#ef5b5b",
+                    14,
+                    "transparent"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "opacity": 0.8
+      },
+      "featureinfo": {
+        "template": "<div><b>gemiddelde woninggrootte: [[ gem_oppervlakte ]] m²</b><br>woningen in pand: [[ nr_woningen ]]</div>"
+      },
+      "filterRaster": "https://data.woonzorglimburg.nl/cog/comparison/woninggrootte_lb_2026.cog.tif?v=2026121901"
+    },
+    {
       "id": "energielabel",
       "name": "energielabel",
       "meta": {
