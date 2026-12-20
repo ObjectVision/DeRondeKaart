@@ -195,7 +195,11 @@ def label_weg(helpers) -> None:
         print(f"  {WEG.name:<24} up to date")
         return
     print(f"  {WEG.name:<24} labelling …", flush=True)
-    roads = pyogrio.read_dataframe(WEG_SOURCE, columns=["fclass", "name", "stijging_pct", "klasse"])
+    # stijging_pct is the steepest ~10 m stretch of a piece (a crest or dip no
+    # longer averages out); stijging_gem_pct the whole-piece average beside it.
+    columns = ["fclass", "name", "stijging_pct", "stijging_gem_pct", "klasse"]
+    available = set(pyogrio.read_info(WEG_SOURCE)["fields"])
+    roads = pyogrio.read_dataframe(WEG_SOURCE, columns=[c for c in columns if c in available])
     roads["omschrijving"] = [
         weg_text(n, f, p, k)
         for n, f, p, k in zip(roads["name"], roads["fclass"], roads["stijging_pct"], roads["klasse"])

@@ -8640,7 +8640,7 @@
       },
       "layers": [
         {
-          "source": "https://data.woonzorglimburg.nl/pmtiles/stijgingspercentage_2026.pmtiles?v=20261123",
+          "source": "https://data.woonzorglimburg.nl/pmtiles/stijgingspercentage_2026.pmtiles?v=2026122001",
           "format": "pmtiles",
           "sourceLayer": "vlak",
           "geometryType": "polygon",
@@ -8735,7 +8735,7 @@
           }
         },
         {
-          "source": "https://data.woonzorglimburg.nl/pmtiles/stijgingspercentage_2026.pmtiles?v=20261123",
+          "source": "https://data.woonzorglimburg.nl/pmtiles/stijgingspercentage_2026.pmtiles?v=2026122001",
           "format": "pmtiles",
           "sourceLayer": "weg",
           "geometryType": "line",

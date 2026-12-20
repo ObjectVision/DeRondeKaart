@@ -47,9 +47,15 @@ Method
 2. Every way is cut into equal pieces of about ``--segment`` metres (25 m). A
    whole way is one piece when it is shorter than 1.5 x that.
 3. Each piece is sampled every ``--sample`` metres (2.5 m) on the smoothed DTM.
-4. The gradient is the least-squares slope of elevation over distance across
-   those samples, in percent. A fit rather than end-minus-start, so one noisy
-   sample at a kerb or ditch edge cannot set the result on its own.
+4. The gradient is the steepest sustained stretch inside the piece: the
+   largest |least-squares slope| over sliding windows of ``--stretch`` metres
+   (10 m). A fit rather than end-minus-start, so one noisy sample at a kerb or
+   ditch edge cannot set the result on its own. Windows rather than one fit over
+   the whole piece, because a piece crossing a crest or a dip would otherwise
+   average its climb and its descent to near zero, while for an elderly walker
+   both halves are the hard part. Pieces shorter than a window, or without one
+   valid window, fall back to the whole-piece fit, which is also written as
+   ``stijging_gem_pct`` for comparison.
 
 Nodata is never filled: a sample on an AHN gap is NaN. A piece is nodata (class
 255, ``stijging_pct`` null) when it is shorter than ``--min-length``, or when
@@ -72,7 +78,10 @@ Output fields
     fclass        Geofabrik road class (residential, footway, ...) for filtering
     name          street name, may be empty
     lengte_m      piece length
-    stijging_pct  |gradient| in percent, 1 decimal; null on nodata
+    stijging_pct  steepest |gradient| over a --stretch window, percent,
+                  1 decimal; null on nodata
+    stijging_gem_pct  |gradient| of the whole piece (the average a crest or
+                  dip flattens), percent, 1 decimal; null on nodata
     dz_m          height change over the piece, positive = rising in the OSM
                   drawing direction (only meaningful with ``oneway``)
     klasse        0 flat, 1 <2%, 2 <4%, 3 <8%, 4 <12%, 5 >=12%, 255 nodata
@@ -151,6 +160,9 @@ DEFAULT_SAMPLE_M = 2.5
 # Below this a piece's gradient is dominated by DTM noise: 10 cm of error over
 # 5 m already reads as 2%.
 DEFAULT_MIN_LENGTH_M = 10.0
+# Sliding-window length for the steepest-stretch gradient. Equal to the minimum
+# piece length on purpose: the same noise argument bounds both.
+DEFAULT_STRETCH_M = 10.0
 # Share of a piece's samples that must hit AHN data for its gradient to count.
 MIN_VALID_SHARE = 0.5
 
@@ -365,14 +377,55 @@ def gradients(piece, along, z, pieces: pd.DataFrame, min_length: float):
     return np.where(ok, slope, np.nan)
 
 
-def write_output(roads, pieces, slope, path: Path) -> np.ndarray:
+def window_gradients(piece, along, z, n_pieces: int, window_samples: int) -> np.ndarray:
+    """Steepest |least-squares slope| over sliding windows inside each piece.
+
+    Samples arrive grouped and ordered by piece (``sample_points``), so a window
+    is ``window_samples`` consecutive samples whose first and last belong to the
+    same piece. Window sums come from cumulative sums, keeping it vectorised;
+    heights are shifted by their mean first so those sums stay small. A window
+    counts when at least half its samples, and at least two, are valid. NaN
+    where a piece has no such window.
+    """
+    best = np.full(n_pieces, np.nan)
+    w = window_samples
+    if len(z) < w:
+        return best
+    valid = np.isfinite(z)
+    shift = float(np.mean(z[valid])) if valid.any() else 0.0
+    h = np.where(valid, z - shift, 0.0)
+    s = np.where(valid, along, 0.0)
+    v = valid.astype("float64")
+
+    def window_sum(values: np.ndarray, start: np.ndarray) -> np.ndarray:
+        c = np.concatenate([[0.0], np.cumsum(values)])
+        return c[start + w] - c[start]
+
+    start = np.arange(len(z) - w + 1)
+    start = start[piece[start] == piece[start + w - 1]]
+    n = window_sum(v, start)
+    sum_s = window_sum(s, start)
+    sum_z = window_sum(h, start)
+    sum_ss = window_sum(s * s, start)
+    sum_sz = window_sum(s * h, start)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        slope = (n * sum_sz - sum_s * sum_z) / (n * sum_ss - sum_s * sum_s)
+    ok = (n >= 2) & (n >= MIN_VALID_SHARE * w) & np.isfinite(slope)
+    np.fmax.at(best, piece[start[ok]], np.abs(slope[ok]))
+    return best
+
+
+def write_output(roads, pieces, slope, peak, path: Path) -> np.ndarray:
     geometry = [
         substring(roads.geometry.iat[w], s, s + l)
         for w, s, l in zip(pieces["way"], pieces["start"], pieces["length"])
     ]
-    pct = np.abs(slope) * 100
-    klasse = classify(pct)
+    avg_pct = np.abs(slope) * 100
+    # Peak only where the piece itself is valid; a piece without a valid
+    # window keeps its whole-piece gradient.
     nodata = ~np.isfinite(slope)
+    pct = np.where(nodata, np.nan, np.where(np.isfinite(peak), np.fmax(peak, np.abs(slope)), np.abs(slope)) * 100)
+    klasse = classify(pct)
 
     out = gpd.GeoDataFrame(
         {
@@ -382,13 +435,14 @@ def write_output(roads, pieces, slope, path: Path) -> np.ndarray:
             "lengte_m": np.round(pieces["length"].to_numpy(), 1),
             # Nullable floats so nodata is written as JSON null, not NaN.
             "stijging_pct": pd.array(np.round(pct, 1), dtype="Float64"),
+            "stijging_gem_pct": pd.array(np.round(avg_pct, 1), dtype="Float64"),
             "dz_m": pd.array(np.round(slope * pieces["length"].to_numpy(), 2), dtype="Float64"),
             "klasse": klasse,
         },
         geometry=geometry,
         crs=RD,
     )
-    out.loc[nodata, ["stijging_pct", "dz_m"]] = pd.NA
+    out.loc[nodata, ["stijging_pct", "stijging_gem_pct", "dz_m"]] = pd.NA
 
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
@@ -451,6 +505,16 @@ def main(argv: list[str]) -> int:
         default=DEFAULT_MIN_LENGTH_M,
         metavar="M",
         help=f"Pieces shorter than this get nodata (default: {DEFAULT_MIN_LENGTH_M:.0f})",
+    )
+    parser.add_argument(
+        "--stretch",
+        type=float,
+        default=DEFAULT_STRETCH_M,
+        metavar="M",
+        help=(
+            f"Sliding-window length for the steepest-stretch gradient, metres "
+            f"(default: {DEFAULT_STRETCH_M:.0f}); at least 2 x --sample"
+        ),
     )
     parser.add_argument(
         "--smooth",
@@ -519,6 +583,9 @@ def main(argv: list[str]) -> int:
     if args.segment <= 0 or args.sample <= 0 or args.min_length < 0:
         print("error: --segment and --sample must be positive, --min-length >= 0", file=sys.stderr)
         return 2
+    if args.stretch < 2 * args.sample:
+        print("error: --stretch must be at least 2 x --sample", file=sys.stderr)
+        return 2
     if args.smooth > 1 and args.smooth % 2 == 0:
         # Same reason as the sibling: an even kernel shifts the terrain sideways.
         print(f"error: --smooth must be odd, got {args.smooth}", file=sys.stderr)
@@ -554,8 +621,10 @@ def main(argv: list[str]) -> int:
         return 1
 
     slope = gradients(piece, along, z, pieces, args.min_length)
+    window_samples = int(round(args.stretch / args.sample)) + 1
+    peak = window_gradients(piece, along, z, len(pieces), window_samples)
     print(f"Writing {output}")
-    klasse = write_output(roads, pieces, slope, output)
+    klasse = write_output(roads, pieces, slope, peak, output)
 
     counts = np.bincount(klasse, minlength=256)
     valid = len(klasse) - counts[NODATA_OUT]

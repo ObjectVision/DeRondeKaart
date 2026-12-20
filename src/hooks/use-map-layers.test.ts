@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createEffect, createRoot } from "solid-js";
 
-import { useMapLayers, type UseMapLayersResult } from "@/hooks/use-map-layers";
+import { nativeLayerIdsByBand, useMapLayers, type UseMapLayersResult } from "@/hooks/use-map-layers";
 import type { MapAccessor } from "@/components/map/map-view-config";
 import type { LayerConfig } from "@/layers";
 
@@ -342,5 +342,32 @@ describe("useMapLayers", () => {
         expect(right.layerEntries()).toHaveLength(0);
       });
     });
+  });
+});
+
+describe("nativeLayerIdsByBand", () => {
+  // The reliëf composite: terrain fill below the basemap labels/roads, road
+  // lines above them. A restack judged per entry sent both below, so the
+  // basemap's road overlay drew over the road gradients.
+  it("bands each composite child by its own beforeid", () => {
+    const relief = config("relief", {
+      format: "composite",
+      layers: [
+        config("relief__c0", { geometryType: "polygon" }),
+        config("relief__c1", { geometryType: "line", beforeid: "foreground-layers" }),
+      ],
+    });
+    const bands = nativeLayerIdsByBand(relief);
+    expect(bands.below.length).toBeGreaterThan(0);
+    expect(bands.foreground.length).toBeGreaterThan(0);
+    expect(bands.below.every((id) => id.includes("relief__c0"))).toBe(true);
+    expect(bands.foreground.every((id) => id.includes("relief__c1"))).toBe(true);
+  });
+
+  it("keeps a plain entry in its own band", () => {
+    expect(nativeLayerIdsByBand(config("a")).foreground).toEqual([]);
+    const fg = nativeLayerIdsByBand(config("b", { beforeid: "foreground-layers" }));
+    expect(fg.below).toEqual([]);
+    expect(fg.foreground.length).toBeGreaterThan(0);
   });
 });

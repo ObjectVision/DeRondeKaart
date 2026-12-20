@@ -1095,6 +1095,26 @@ function nativeLayerIdsFor(config: LayerConfig): string[] {
 }
 
 /**
+ * A config's native layer ids split by which side of the basemap's label/road
+ * overlay they draw on, each list in `nativeLayerIdsFor` order.
+ *
+ * The band is decided per native layer, not per entry: a composite's children
+ * each carry their own `beforeid` (inheriting the parent's when they set none),
+ * so one composite can draw a terrain fill below the labels and its road lines
+ * above them. Judging the composite by its parent config alone would send every
+ * child below the overlay on each restack, undoing the child's band.
+ */
+export function nativeLayerIdsByBand(config: LayerConfig): { below: string[]; foreground: string[] } {
+  const bands = { below: [] as string[], foreground: [] as string[] };
+  const configs = config.format === "composite" ? childrenOf(config) : [config];
+  for (const c of configs) {
+    const band = anchorForConfig(c) === ANCHORS.foreground ? bands.foreground : bands.below;
+    band.push(...nativeLayerIdsFor(c));
+  }
+  return bands;
+}
+
+/**
  * Restack MapLibre so painting order matches `entries` (bottom-to-top).
  *
  * `entries` is the source of truth for z-order, which a drag-reorder can put in
@@ -1108,7 +1128,8 @@ function nativeLayerIdsFor(config: LayerConfig): string[] {
  * so this is done in TWO passes against two anchors, splitting the entries at
  * that overlay:
  *
- *   - `beforeid: "foreground-layers"` configs → moved before `studyarea-layers`,
+ *   - `beforeid: "foreground-layers"` layers → moved before `studyarea-layers`,
+ *     decided per native layer so a composite child's own band holds,
  *     i.e. above the labels (and still below the study area / click marker).
  *   - everything else → moved before `overlay-layers`, i.e. below the labels.
  *
@@ -1146,19 +1167,17 @@ function restackNativeLayers(
     break;
   }
 
-  const isForeground = (entry: LayerEntry) =>
-    anchorForConfig(entry.config) === ANCHORS.foreground;
+  // Per native layer, so a composite child with its own `beforeid` keeps it.
+  const bands = entries.map((e) => nativeLayerIdsByBand(e.config));
 
   // Below the labels first, then above them — each pass bottom-up.
-  for (const [group, anchor] of [
-    [entries.filter((e) => !isForeground(e)), belowLabels],
-    [entries.filter(isForeground), ANCHORS.studyarea],
+  for (const [ids, anchor] of [
+    [bands.flatMap((b) => b.below), belowLabels],
+    [bands.flatMap((b) => b.foreground), ANCHORS.studyarea],
   ] as const) {
-    for (const entry of group) {
-      for (const id of nativeLayerIdsFor(entry.config)) {
-        if (!map.getLayer(id)) continue;
-        map.moveLayer(id, anchor);
-      }
+    for (const id of ids) {
+      if (!map.getLayer(id)) continue;
+      map.moveLayer(id, anchor);
     }
   }
 }
