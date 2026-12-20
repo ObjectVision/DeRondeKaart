@@ -23,6 +23,8 @@ Labels and colours live in layers.json.
 The helpers (interpreter lookup, grid reference, upload with ``.prev`` to
 data.woonzorglimburg.nl) come from ``build-veerkracht-2026.py``.
 
+The COG step burns a copy reprojected to EPSG:3857 (the reference grid CRS).
+
 Usage:
     python build-woninggrootte-2026.py                    # build everything
     python build-woninggrootte-2026.py --upload
@@ -113,7 +115,13 @@ def build(py: list[str], source: Path, with_cog: bool, reference: Path | None) -
             f"build {ARCHIVE.name}")
     built = [ARCHIVE]
     if with_cog:
-        vkr.run(py + [str(vkr.GEOJSON_TO_COG), str(STAGED), str(COG), "--property", CLASS_FIELD,
+        # the burner wants the reference grid's CRS (EPSG:3857); the source is RD
+        staged_3857 = WORK_DIR / f"{LAYER}_3857.geojson"
+        staged_3857.unlink(missing_ok=True)  # the GeoJSON driver will not overwrite
+        vkr.run(py + ["-c", "import sys; from osgeo import gdal; gdal.UseExceptions(); "
+                            "gdal.VectorTranslate(sys.argv[2], sys.argv[1], format='GeoJSON', dstSRS='EPSG:3857')",
+                      str(STAGED), str(staged_3857)], f"reproject {STAGED.name} -> EPSG:3857")
+        vkr.run(py + [str(vkr.GEOJSON_TO_COG), str(staged_3857), str(COG), "--property", CLASS_FIELD,
                       "--like", str(reference),
                       "--match-rules", str(vkr.LAYERS_JSON), "--layer-id", LAYER],
                 f"burn {COG.name}")
