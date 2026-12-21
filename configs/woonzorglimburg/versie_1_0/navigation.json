@@ -54,7 +54,7 @@
     ]
   },
   {
-    "label": "Mensen",
+    "label": "Inwoners",
     "icon": "groups",
     "color": "#3E74A7",
     "expanded": false,
@@ -166,7 +166,7 @@
     ]
   },
   {
-    "label": "Gebouwen",
+    "label": "Wonen",
     "icon": "home_work",
     "color": "#3E74A7",
     "expanded": false,
