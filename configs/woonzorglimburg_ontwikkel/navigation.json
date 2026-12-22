@@ -490,7 +490,14 @@
           {
             "id": "ontmoeting",
             "color": "#8C54D6",
-            "label": "Ontmoeting",
+            "label": "Van/door gemeenten",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "zorg_ontmoeting_lb_2026",
+            "color": "#8C54D6",
+            "label": "Verpleeglocaties en/of geclusterd",
             "a": false,
             "b": false
           }
@@ -503,16 +510,23 @@
         "expanded": true,
         "children": [
           {
-            "id": "zorg_ontmoeting_lb_2026",
+            "id": "zorg_ouderenzorg_lb_2026",
             "color": "#8C54D6",
-            "label": "Ontmoeting",
+            "label": "Ouderenzorg",
             "a": false,
             "b": false
           },
           {
-            "id": "zorg_ouderenzorg_lb_2026",
+            "id": "zorg_intramuraal_lb_2026",
             "color": "#8C54D6",
-            "label": "Ouderenzorg",
+            "label": "Ouderen intramuraal/zorgwoningen",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "zorg_geclusterd_lb_2026",
+            "color": "#D67FC2",
+            "label": "Ouderen geclusterde woonvormen",
             "a": false,
             "b": false
           }

@@ -3,7 +3,6 @@
     {
       "id": "pc6_klik",
       "name": "Locatie informatie",
-      "description": "Onzichtbare postcode-6-vlakken: een klik op de kaart opent de locatie-informatie.",
       "source": "https://data.woonzorglimburg.nl/pmtiles/pc6_locatieinfo_2026.pmtiles?v=20261108",
       "format": "pmtiles",
       "sourceLayer": "pc6_locatieinfo_2026",
@@ -32,7 +31,6 @@
     {
       "id": "huisarts",
       "name": "huisarts",
-      "description": "Locaties van huisartsenpraktijken in de regio.",
       "meta": {
         "toelichting": "https://data.woonzorglimburg.nl/meta/huisarts_toelichting.html",
         "bronnen": "https://data.woonzorglimburg.nl/meta/huisarts_bronnen.html",
@@ -209,7 +207,6 @@
     {
       "id": "ziekenhuis",
       "name": "ziekenhuis",
-      "description": "Locaties van ziekenhuizen en poliklinieken in de regio.",
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1706,7 +1703,6 @@
         "bronnen": "https://data.woonzorglimburg.nl/meta/basisschool_bronnen.html",
         "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/basisschool_aannames_en_onzekerheden.html"
       },
-      "description": "Locaties van basisscholen in de regio.",
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1758,7 +1754,6 @@
         "bronnen": "https://data.woonzorglimburg.nl/meta/kinderdagverblijf_bronnen.html",
         "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/kinderdagverblijf_aannames_en_onzekerheden.html"
       },
-      "description": "Locaties van kinderdagverblijven in de regio.",
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1810,7 +1805,6 @@
         "bronnen": "https://data.woonzorglimburg.nl/meta/bso_bronnen.html",
         "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/bso_aannames_en_onzekerheden.html"
       },
-      "description": "Locaties van buitenschoolse opvang (bso) in de regio.",
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1862,11 +1856,10 @@
         "bronnen": "https://data.woonzorglimburg.nl/meta/zorg_ontmoeting_lb_2026_bronnen.html",
         "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/zorg_ontmoeting_lb_2026_aannames_en_onzekerheden.html"
       },
-      "description": "Ontmoetingsruimten in Limburg (2026).",
-      "source": "https://data.woonzorglimburg.nl/pmtiles/zorg_voorzieningen_lb_2026.pmtiles",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/zorg_voorzieningen_lb_2026_v3.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
-      "sourceLayer": "zorg_ontmoetingsruimte_lb_2026",
+      "sourceLayer": "zorgvoorziening_lb_2026",
       "style": {
         "color": [
           136,
@@ -1884,6 +1877,11 @@
             "name": "ontmoeting",
             "symbolizers": [
               {
+                "rawFilter": [
+                  "any",
+                  ["to-boolean", ["get", "ontmoet_wijk"]],
+                  ["to-boolean", ["get", "ontmoet_geclusterd"]]
+                ],
                 "kind": "Icon",
                 "image": "/icons/groups_2.svg",
                 "width": 24,
@@ -1897,7 +1895,7 @@
         ]
       },
       "featureinfo": {
-        "template": "<div><b>[[ naam ]]</b><br/>[[ type ]]<br/>[[ straat ]] [[ huisnummer ]][[ toevoeging ]]<br/>[[ pc6 ]] [[ gemeente ]]</div>"
+        "template": "<div><b>[[ naam ]]</b><br/>[[ zorgaanbieder ]]<br/>[[ straat ]] [[ huisnummer ]][[ toevoeging ]]<br/>[[ pc6 ]]</div>"
       },
       "beforeid": "foreground-layers"
     },
@@ -1909,7 +1907,6 @@
         "bronnen": "https://data.woonzorglimburg.nl/meta/zorg_ouderenzorg_lb_2026_bronnen.html",
         "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/zorg_ouderenzorg_lb_2026_aannames_en_onzekerheden.html"
       },
-      "description": "Ouderenzorglocaties in Limburg (2026) met toewijzing.",
       "source": "https://data.woonzorglimburg.nl/pmtiles/zorg_voorzieningen_lb_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1950,6 +1947,154 @@
       },
       "featureinfo": {
         "template": "<div><b>[[ naam ]]</b><br/>[[ zorgaanbieder ]]<br/>[[ straat ]] [[ huisnummer ]][[ toevoeging ]]<br/>[[ pc6 ]]<br/>Intramuraal 2026: [[ intramuraal_2026 ]] / 2030: [[ intramuraal_2030 ]]<br/>[[ toelichting_2 ]]</div>"
+      },
+      "beforeid": "foreground-layers"
+    },
+    {
+      "id": "zorg_intramuraal_lb_2026",
+      "name": "ouderen intramuraal / zorgwoningen",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/zorg_voorzieningen_lb_2026_v3.pmtiles",
+      "format": "pmtiles",
+      "geometryType": "point",
+      "sourceLayer": "zorgvoorziening_lb_2026",
+      "style": {},
+      "geostyler": {
+        "name": "ouderen intramuraal / zorgwoningen",
+        "rules": [
+          {
+            "name": "100 of meer plaatsen",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": [">=", ["to-number", ["get", "intramuraal_2026"], 0], 100],
+                "color": "#8C54D6",
+                "radius": 9,
+                "opacity": 0.8,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "50 – 99 plaatsen",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["all", [">=", ["to-number", ["get", "intramuraal_2026"], 0], 50], ["<", ["to-number", ["get", "intramuraal_2026"], 0], 100]],
+                "color": "#8C54D6",
+                "radius": 7,
+                "opacity": 0.8,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "25 – 49 plaatsen",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["all", [">=", ["to-number", ["get", "intramuraal_2026"], 0], 25], ["<", ["to-number", ["get", "intramuraal_2026"], 0], 50]],
+                "color": "#8C54D6",
+                "radius": 5,
+                "opacity": 0.8,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "1 – 24 plaatsen",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["all", [">=", ["to-number", ["get", "intramuraal_2026"], 0], 1], ["<", ["to-number", ["get", "intramuraal_2026"], 0], 25]],
+                "color": "#8C54D6",
+                "radius": 3,
+                "opacity": 0.8,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          }
+        ]
+      },
+      "featureinfo": {
+        "template": "<div><b>[[ naam ]]</b><br/>Intramurale plaatsen 2026: [[ intramuraal_2026 ]]<br/>[[ toelichting ]]</div>"
+      },
+      "beforeid": "foreground-layers"
+    },
+    {
+      "id": "zorg_geclusterd_lb_2026",
+      "name": "ouderen geclusterde woonvormen",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/zorg_voorzieningen_lb_2026_v3.pmtiles",
+      "format": "pmtiles",
+      "geometryType": "point",
+      "sourceLayer": "zorgvoorziening_lb_2026",
+      "style": {},
+      "geostyler": {
+        "name": "ouderen geclusterde woonvormen",
+        "rules": [
+          {
+            "name": "100 of meer woningen",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": [">=", ["to-number", ["get", "geclusterd_2026"], 0], 100],
+                "color": "#D67FC2",
+                "radius": 9,
+                "opacity": 0.8,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "50 – 99 woningen",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["all", [">=", ["to-number", ["get", "geclusterd_2026"], 0], 50], ["<", ["to-number", ["get", "geclusterd_2026"], 0], 100]],
+                "color": "#D67FC2",
+                "radius": 7,
+                "opacity": 0.8,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "25 – 49 woningen",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["all", [">=", ["to-number", ["get", "geclusterd_2026"], 0], 25], ["<", ["to-number", ["get", "geclusterd_2026"], 0], 50]],
+                "color": "#D67FC2",
+                "radius": 5,
+                "opacity": 0.8,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "1 – 24 woningen",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["all", [">=", ["to-number", ["get", "geclusterd_2026"], 0], 1], ["<", ["to-number", ["get", "geclusterd_2026"], 0], 25]],
+                "color": "#D67FC2",
+                "radius": 3,
+                "opacity": 0.8,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          }
+        ]
+      },
+      "featureinfo": {
+        "template": "<div><b>[[ naam ]]</b><br/>Geclusterde woningen 2026: [[ geclusterd_2026 ]]<br/>[[ toelichting_geclusterd ]]</div>"
       },
       "beforeid": "foreground-layers"
     },
@@ -11629,7 +11774,6 @@
     {
       "id": "selectie",
       "name": "Gebiedsselectie",
-      "description": "Onzichtbare klikbare laag voor gebiedsselectie in het dashboard. Het archief draagt gemeente, wijk en buurt op elk zoomniveau; de rule-filter kiest per zoom welk niveau aanklikbaar is (gemeente t/m z10, wijk z11-12, buurt vanaf z13), terwijl de selectie-omtrek ongefilterd blijft en dus zichtbaar blijft als je verder zoomt.",
       "source": "https://data.woonzorglimburg.nl/pmtiles/cbs_selectie_2026.pmtiles",
       "format": "pmtiles",
       "sourceLayer": "selectie",
