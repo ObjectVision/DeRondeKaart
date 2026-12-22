@@ -9625,7 +9625,6 @@
     {
       "id": "eigendom_koop_lb",
       "name": "Aandeel koop",
-      "description": "Aandeel koop per 5 m cel, Limburg 2020-2024 (jaarreeks).",
       "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_koop_lb_2020_2024.pmtiles",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -9727,7 +9726,6 @@
     {
       "id": "eigendom_particuliere_huur_lb",
       "name": "Aandeel particuliere huur",
-      "description": "Aandeel particuliere huur per 5 m cel, Limburg 2020-2024 (jaarreeks).",
       "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_particuliere_huur_lb_2020_2024.pmtiles",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -9829,7 +9827,6 @@
     {
       "id": "eigendom_corporatie_huur_lb",
       "name": "Aandeel corporatie huur",
-      "description": "Aandeel corporatie huur per 5 m cel, Limburg 2020-2024 (jaarreeks).",
       "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_corporatie_huur_lb_2020_2024.pmtiles",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -9931,7 +9928,6 @@
     {
       "id": "eigendom_combinatie_lb",
       "name": "Eigendom (combinatie)",
-      "description": "Eigendomssituatie (dominant of gemengd) per 5 m cel, Limburg 2020-2024 (jaarreeks).",
       "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_combinatie_lb_2020_2024.pmtiles",
       "format": "pmtiles",
       "geometryType": "polygon",
