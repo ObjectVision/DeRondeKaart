@@ -9623,6 +9623,444 @@
       "filterRaster": "https://data.woonzorglimburg.nl/cog/comparison/woninggrootte_lb_2026.cog.tif?v=2026121901"
     },
     {
+      "id": "eigendom_koop_lb",
+      "name": "Aandeel koop",
+      "description": "Aandeel koop per 5 m cel, Limburg 2020-2024 (jaarreeks).",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_koop_lb_2020_2024.pmtiles",
+      "format": "pmtiles",
+      "geometryType": "polygon",
+      "sourceLayer": "%YEAR%_koop",
+      "timeseries": {
+        "placeholder": "%YEAR%",
+        "start": 2020,
+        "end": 2024,
+        "step": 1,
+        "initial": 2024
+      },
+      "geostyler": {
+        "name": "Aandeel koop",
+        "rules": [
+          {
+            "name": "0-20%",
+            "filter": [
+              "==",
+              "class",
+              1
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#eff3ff",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "20-40%",
+            "filter": [
+              "==",
+              "class",
+              2
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#bdd7e7",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "40-60%",
+            "filter": [
+              "==",
+              "class",
+              3
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#6baed6",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "60-80%",
+            "filter": [
+              "==",
+              "class",
+              4
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#3182bd",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "80-100%",
+            "filter": [
+              "==",
+              "class",
+              5
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#08519c",
+                "outlineWidth": 0
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "opacity": 0.8
+      },
+      "featureinfo": {
+        "template": "<div><b>Aandeel koop: [[ klasse ]]</b></div>"
+      }
+    },
+    {
+      "id": "eigendom_particuliere_huur_lb",
+      "name": "Aandeel particuliere huur",
+      "description": "Aandeel particuliere huur per 5 m cel, Limburg 2020-2024 (jaarreeks).",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_particuliere_huur_lb_2020_2024.pmtiles",
+      "format": "pmtiles",
+      "geometryType": "polygon",
+      "sourceLayer": "%YEAR%_particuliere_huur",
+      "timeseries": {
+        "placeholder": "%YEAR%",
+        "start": 2020,
+        "end": 2024,
+        "step": 1,
+        "initial": 2024
+      },
+      "geostyler": {
+        "name": "Aandeel particuliere huur",
+        "rules": [
+          {
+            "name": "0-20%",
+            "filter": [
+              "==",
+              "class",
+              1
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#feedde",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "20-40%",
+            "filter": [
+              "==",
+              "class",
+              2
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#fdbe85",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "40-60%",
+            "filter": [
+              "==",
+              "class",
+              3
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#fd8d3c",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "60-80%",
+            "filter": [
+              "==",
+              "class",
+              4
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#e6550d",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "80-100%",
+            "filter": [
+              "==",
+              "class",
+              5
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#a63603",
+                "outlineWidth": 0
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "opacity": 0.8
+      },
+      "featureinfo": {
+        "template": "<div><b>Aandeel particuliere huur: [[ klasse ]]</b></div>"
+      }
+    },
+    {
+      "id": "eigendom_corporatie_huur_lb",
+      "name": "Aandeel corporatie huur",
+      "description": "Aandeel corporatie huur per 5 m cel, Limburg 2020-2024 (jaarreeks).",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_corporatie_huur_lb_2020_2024.pmtiles",
+      "format": "pmtiles",
+      "geometryType": "polygon",
+      "sourceLayer": "%YEAR%_corporatie_huur",
+      "timeseries": {
+        "placeholder": "%YEAR%",
+        "start": 2020,
+        "end": 2024,
+        "step": 1,
+        "initial": 2024
+      },
+      "geostyler": {
+        "name": "Aandeel corporatie huur",
+        "rules": [
+          {
+            "name": "0-20%",
+            "filter": [
+              "==",
+              "class",
+              1
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#f2f0f7",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "20-40%",
+            "filter": [
+              "==",
+              "class",
+              2
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#cbc9e2",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "40-60%",
+            "filter": [
+              "==",
+              "class",
+              3
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#9e9ac8",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "60-80%",
+            "filter": [
+              "==",
+              "class",
+              4
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#756bb1",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "80-100%",
+            "filter": [
+              "==",
+              "class",
+              5
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#54278f",
+                "outlineWidth": 0
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "opacity": 0.8
+      },
+      "featureinfo": {
+        "template": "<div><b>Aandeel corporatie huur: [[ klasse ]]</b></div>"
+      }
+    },
+    {
+      "id": "eigendom_combinatie_lb",
+      "name": "Eigendom (combinatie)",
+      "description": "Eigendomssituatie (dominant of gemengd) per 5 m cel, Limburg 2020-2024 (jaarreeks).",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_combinatie_lb_2020_2024.pmtiles",
+      "format": "pmtiles",
+      "geometryType": "polygon",
+      "sourceLayer": "%YEAR%_combinatie",
+      "timeseries": {
+        "placeholder": "%YEAR%",
+        "start": 2020,
+        "end": 2024,
+        "step": 1,
+        "initial": 2024
+      },
+      "geostyler": {
+        "name": "Eigendom (combinatie)",
+        "rules": [
+          {
+            "name": "koop",
+            "filter": [
+              "==",
+              "class",
+              0
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#3182bd",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "corporatie huur",
+            "filter": [
+              "==",
+              "class",
+              1
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#756bb1",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "particuliere huur",
+            "filter": [
+              "==",
+              "class",
+              2
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#e6550d",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "gemengd: koop en corporatie huur",
+            "filter": [
+              "==",
+              "class",
+              3
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#9ecae1",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "gemengd: particuliere huur en corporatie huur",
+            "filter": [
+              "==",
+              "class",
+              4
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#c994c7",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "gemengd: koop, particuliere huur en corporatie huur",
+            "filter": [
+              "==",
+              "class",
+              5
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#bdbdbd",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "gemengd: koop en particuliere huur",
+            "filter": [
+              "==",
+              "class",
+              6
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#fdae6b",
+                "outlineWidth": 0
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "opacity": 0.8
+      },
+      "featureinfo": {
+        "template": "<div><b>Eigendom: [[ klasse ]]</b></div>"
+      }
+    },
+    {
       "id": "energielabel",
       "name": "energielabel",
       "meta": {

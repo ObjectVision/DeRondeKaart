@@ -323,6 +323,42 @@
         ]
       },
       {
+        "label": "eigendom",
+        "icon": "apartment",
+        "color": "#2D6CDF",
+        "expanded": true,
+        "children": [
+          {
+            "id": "eigendom_koop_lb",
+            "color": "#2D6CDF",
+            "label": "koop",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "eigendom_particuliere_huur_lb",
+            "color": "#2D6CDF",
+            "label": "particuliere huur",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "eigendom_corporatie_huur_lb",
+            "color": "#2D6CDF",
+            "label": "corporatie verhuur",
+            "a": false,
+            "b": false
+          },
+          {
+            "id": "eigendom_combinatie_lb",
+            "color": "#2D6CDF",
+            "label": "combinatie",
+            "a": false,
+            "b": false
+          }
+        ]
+      },
+      {
         "label": "woningbouw",
         "icon": "foundation",
         "color": "#C80000",
