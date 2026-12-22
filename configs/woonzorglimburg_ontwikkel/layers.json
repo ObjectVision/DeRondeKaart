@@ -207,6 +207,11 @@
     {
       "id": "ziekenhuis",
       "name": "ziekenhuis",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/ziekenhuis_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/ziekenhuis_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/ziekenhuis_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -378,6 +383,11 @@
     {
       "id": "loopafstand_tripleA",
       "name": "Triple-A: ontmoeting, supermarkt, huisarts",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/loopafstand_tripleA_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/loopafstand_tripleA_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/loopafstand_tripleA_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/tripleA_lb_2026.pmtiles?v=20261110",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -657,6 +667,11 @@
     {
       "id": "dagbesteding",
       "name": "dagbesteding",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/dagbesteding_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/dagbesteding_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/dagbesteding_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1004,6 +1019,11 @@
     {
       "id": "tandarts",
       "name": "tandarts",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/tandarts_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/tandarts_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/tandarts_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1527,6 +1547,11 @@
     {
       "id": "fysiotherapeut",
       "name": "fysiotherapeut",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/fysiotherapeut_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/fysiotherapeut_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/fysiotherapeut_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1953,6 +1978,11 @@
     {
       "id": "zorg_intramuraal_lb_2026",
       "name": "ouderen intramuraal / zorgwoningen",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/zorg_intramuraal_lb_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/zorg_intramuraal_lb_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/zorg_intramuraal_lb_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/zorg_voorzieningen_lb_2026_v3.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -2027,6 +2057,11 @@
     {
       "id": "zorg_geclusterd_lb_2026",
       "name": "ouderen geclusterde woonvormen",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/zorg_geclusterd_lb_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/zorg_geclusterd_lb_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/zorg_geclusterd_lb_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/zorg_voorzieningen_lb_2026_v3.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -7361,6 +7396,11 @@
     {
       "id": "corp_bat_2026",
       "name": "BAT score",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/corp_bat_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/corp_bat_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/corp_bat_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -7483,6 +7523,11 @@
     {
       "id": "corp_mutatiegraad_2026",
       "name": "Mutatiegraad",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/corp_mutatiegraad_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/corp_mutatiegraad_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/corp_mutatiegraad_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -7620,6 +7665,11 @@
     {
       "id": "corp_senioren_2026",
       "name": "Seniorenbeleid",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/corp_senioren_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/corp_senioren_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/corp_senioren_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -7674,6 +7724,11 @@
     {
       "id": "corp_ouderen_met_indicatie_2026",
       "name": "Ouderen met indicatie",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/corp_ouderen_met_indicatie_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/corp_ouderen_met_indicatie_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/corp_ouderen_met_indicatie_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -7728,6 +7783,11 @@
     {
       "id": "corp_aandachtsgroepen_2026",
       "name": "Aandachtsgroepenbeleid",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/corp_aandachtsgroepen_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/corp_aandachtsgroepen_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/corp_aandachtsgroepen_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -7782,6 +7842,11 @@
     {
       "id": "corp_inpandige_gemsch_ruimte_2026",
       "name": "Gemeenschappelijke ruimte",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/corp_inpandige_gemsch_ruimte_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/corp_inpandige_gemsch_ruimte_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/corp_inpandige_gemsch_ruimte_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -7836,6 +7901,11 @@
     {
       "id": "corp_corporatie_2026",
       "name": "Corporatie",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/corp_corporatie_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/corp_corporatie_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/corp_corporatie_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/corporaties_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -8162,6 +8232,11 @@
     {
       "id": "streefhuur_0_2026",
       "name": "tot kwaliteitsgrens",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/streefhuur_0_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/streefhuur_0_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/streefhuur_0_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -8301,6 +8376,11 @@
     {
       "id": "streefhuur_1_2026",
       "name": "tot lage aftoppingsgrens",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/streefhuur_1_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/streefhuur_1_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/streefhuur_1_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -8440,6 +8520,11 @@
     {
       "id": "streefhuur_2_2026",
       "name": "tot hoge aftoppingsgrens",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/streefhuur_2_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/streefhuur_2_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/streefhuur_2_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -8579,6 +8664,11 @@
     {
       "id": "streefhuur_3_2026",
       "name": "tot liberalisatiegrens",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/streefhuur_3_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/streefhuur_3_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/streefhuur_3_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -8718,6 +8808,11 @@
     {
       "id": "streefhuur_4_2026",
       "name": "boven niet-daeb grens",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/streefhuur_4_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/streefhuur_4_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/streefhuur_4_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -8857,6 +8952,11 @@
     {
       "id": "streefhuur_5_2026",
       "name": "boven liberalisatie grens",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/streefhuur_5_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/streefhuur_5_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/streefhuur_5_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://dataontwikkel.woonzorglimburg.nl/pmtiles/streefhuur_lb_2026.pmtiles?v=2026122001",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -9465,6 +9565,11 @@
     {
       "id": "woninggrootte_lb_2026",
       "name": "woninggrootte",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/woninggrootte_lb_2026_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/woninggrootte_lb_2026_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/woninggrootte_lb_2026_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/woninggrootte_lb_2026.pmtiles?v=2026121901",
       "format": "pmtiles",
       "sourceLayer": "woninggrootte_lb_2026",
@@ -9625,6 +9730,11 @@
     {
       "id": "eigendom_koop_lb",
       "name": "Aandeel koop",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/eigendom_koop_lb_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/eigendom_koop_lb_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/eigendom_koop_lb_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_koop_lb_2020_2024.pmtiles",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -9726,6 +9836,11 @@
     {
       "id": "eigendom_particuliere_huur_lb",
       "name": "Aandeel particuliere huur",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/eigendom_particuliere_huur_lb_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/eigendom_particuliere_huur_lb_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/eigendom_particuliere_huur_lb_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_particuliere_huur_lb_2020_2024.pmtiles",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -9827,6 +9942,11 @@
     {
       "id": "eigendom_corporatie_huur_lb",
       "name": "Aandeel corporatie huur",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/eigendom_corporatie_huur_lb_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/eigendom_corporatie_huur_lb_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/eigendom_corporatie_huur_lb_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_corporatie_huur_lb_2020_2024.pmtiles",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -9928,6 +10048,11 @@
     {
       "id": "eigendom_combinatie_lb",
       "name": "Eigendom (combinatie)",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/eigendom_combinatie_lb_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/eigendom_combinatie_lb_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/eigendom_combinatie_lb_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/eigendom_combinatie_lb_2020_2024.pmtiles",
       "format": "pmtiles",
       "geometryType": "polygon",

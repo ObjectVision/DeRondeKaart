@@ -207,6 +207,11 @@
     {
       "id": "ziekenhuis",
       "name": "ziekenhuis",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/ziekenhuis_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/ziekenhuis_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/ziekenhuis_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -378,6 +383,11 @@
     {
       "id": "loopafstand_tripleA",
       "name": "Triple-A: ontmoeting, supermarkt, huisarts",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/loopafstand_tripleA_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/loopafstand_tripleA_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/loopafstand_tripleA_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/tripleA_lb_2026.pmtiles?v=20261110",
       "format": "pmtiles",
       "geometryType": "polygon",
@@ -657,6 +667,11 @@
     {
       "id": "dagbesteding",
       "name": "dagbesteding",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/dagbesteding_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/dagbesteding_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/dagbesteding_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1004,6 +1019,11 @@
     {
       "id": "tandarts",
       "name": "tandarts",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/tandarts_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/tandarts_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/tandarts_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
@@ -1527,6 +1547,11 @@
     {
       "id": "fysiotherapeut",
       "name": "fysiotherapeut",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/fysiotherapeut_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/fysiotherapeut_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/fysiotherapeut_aannames_en_onzekerheden.html"
+      },
       "source": "https://data.woonzorglimburg.nl/pmtiles/vrz_locaties_2026.pmtiles",
       "format": "pmtiles",
       "geometryType": "point",
