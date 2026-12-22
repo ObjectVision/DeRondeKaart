@@ -240,6 +240,13 @@
             "label": "energielabel",
             "a": false,
             "b": false
+          },
+          {
+            "id": "woz_lb",
+            "color": "#2D6CDF",
+            "label": "Waardering Onroerende Zaken (WOZ)",
+            "a": false,
+            "b": false
           }
         ]
       },

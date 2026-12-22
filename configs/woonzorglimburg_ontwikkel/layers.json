@@ -10182,6 +10182,112 @@
       }
     },
     {
+      "id": "woz_lb",
+      "name": "WOZ-waarde",
+      "meta": {
+        "toelichting": "https://data.woonzorglimburg.nl/meta/woz_lb_toelichting.html",
+        "bronnen": "https://data.woonzorglimburg.nl/meta/woz_lb_bronnen.html",
+        "aannames_en_onzekerheden": "https://data.woonzorglimburg.nl/meta/woz_lb_aannames_en_onzekerheden.html"
+      },
+      "source": "https://data.woonzorglimburg.nl/pmtiles/woz_lb_2020_2024.pmtiles",
+      "format": "pmtiles",
+      "geometryType": "polygon",
+      "sourceLayer": "%YEAR%_woz",
+      "timeseries": {
+        "placeholder": "%YEAR%",
+        "start": 2020,
+        "end": 2024,
+        "step": 1,
+        "initial": 2024
+      },
+      "geostyler": {
+        "name": "WOZ-waarde",
+        "rules": [
+          {
+            "name": "< 150k",
+            "filter": [
+              "==",
+              "class",
+              0
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#ffffb2",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "150k - 300k",
+            "filter": [
+              "==",
+              "class",
+              1
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#fecc5c",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "300k - 500k",
+            "filter": [
+              "==",
+              "class",
+              2
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#fd8d3c",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": "500k - 750k",
+            "filter": [
+              "==",
+              "class",
+              3
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#f03b20",
+                "outlineWidth": 0
+              }
+            ]
+          },
+          {
+            "name": ">= 750k",
+            "filter": [
+              "==",
+              "class",
+              4
+            ],
+            "symbolizers": [
+              {
+                "kind": "Fill",
+                "color": "#bd0026",
+                "outlineWidth": 0
+              }
+            ]
+          }
+        ]
+      },
+      "style": {
+        "opacity": 0.8
+      },
+      "featureinfo": {
+        "template": "<div><b>Gemiddelde WOZ-waarde: [[ klasse ]]</b></div>"
+      }
+    },
+    {
       "id": "energielabel",
       "name": "energielabel",
       "meta": {
