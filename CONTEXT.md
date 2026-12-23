@@ -107,7 +107,7 @@ zoom 13 and road slope (*weg*) from zoom 13, both from AHN4. Built by
 it hits a layer whose `featureinfo.locationinfo` is set, instead of the
 *Details* popup. The feature names one row of a parquet sidecar (by `row`), and
 that row fills a tabbed template; other layers hit by the same click get a
-*Kaartlagen* tab. Not to be confused with *Kaartlaag informatie*, which is the
+*Op deze plek* tab, shown first and open by default. Not to be confused with *Kaartlaag informatie*, which is the
 metainfo window. `src/components/ui/LocationInfoDialog.tsx`,
 `data/locatieinfo/README.md`.
 

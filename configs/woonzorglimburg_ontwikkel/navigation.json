@@ -543,6 +543,13 @@
             "label": "Verpleeglocaties en/of geclusterd",
             "a": false,
             "b": false
+          },
+          {
+            "id": "hondenuitlaatplaatsen_lb_2026",
+            "color": "#8C54D6",
+            "label": "Voor honden",
+            "a": false,
+            "b": false
           }
         ]
       },

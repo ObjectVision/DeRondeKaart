@@ -1925,6 +1925,93 @@
       "beforeid": "foreground-layers"
     },
     {
+      "id": "hondenuitlaatplaatsen_lb_2026",
+      "name": "Voor honden",
+      "source": "https://data.woonzorglimburg.nl/pmtiles/hondenuitlaatplaatsen_lb_2026.pmtiles",
+      "format": "pmtiles",
+      "geometryType": "point",
+      "sourceLayer": "hondenuitlaatplaatsen_lb_2026",
+      "geostyler": {
+        "name": "Voor honden",
+        "rules": [
+          {
+            "name": "Omheind",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["in", ["get", "type_plek"], ["literal", ["Omheinde weide", "Afgerasterde losloopplek", "Omheind losloopveld", "Half afgerasterde strook"]]],
+                "color": "#1b9e77",
+                "radius": 6,
+                "opacity": 0.85,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "Speelweide / speelplek",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["in", ["get", "type_plek"], ["literal", ["Hondenspeelweide", "Hondenspeelplek", "Hondenspeelplaats"]]],
+                "color": "#d95f02",
+                "radius": 6,
+                "opacity": 0.85,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "Losloopgebied",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["in", ["get", "type_plek"], ["literal", ["Losloopgebied", "Losloopveld", "Losloopzone in park", "Open losloopstrook", "Gemeld losloopgebied", "Mogelijk losloopgebied"]]],
+                "color": "#7570b3",
+                "radius": 6,
+                "opacity": 0.85,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "Uitlaatstrook",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["in", ["get", "type_plek"], ["literal", ["Uitlaatstrook"]]],
+                "color": "#e7298a",
+                "radius": 6,
+                "opacity": 0.85,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          },
+          {
+            "name": "Route",
+            "symbolizers": [
+              {
+                "kind": "Mark",
+                "rawFilter": ["in", ["get", "type_plek"], ["literal", ["Loslooproute", "Loslooproute in bos", "Hondenwandelroute"]]],
+                "color": "#66a61e",
+                "radius": 6,
+                "opacity": 0.85,
+                "strokeColor": "#ffffff",
+                "strokeWidth": 1
+              }
+            ]
+          }
+        ]
+      },
+      "featureinfo": {
+        "template": "<div><b>[[ locatie ]]</b><br/><i>[[ type_plek ]]</i><br/>[[ opmerkingen ]]</div>"
+      },
+      "beforeid": "foreground-layers"
+    },
+    {
       "id": "zorg_ouderenzorg_lb_2026",
       "name": "ouderenzorg",
       "meta": {

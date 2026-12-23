@@ -49,7 +49,8 @@ const EMPTY_TEXT = "Geen locatie-informatie voor deze locatie";
  * featureinfo is `locationinfo`. The feature names one parquet row, which fills
  * the project's template (see location-info-template.ts): a general block beside
  * Street View, then the template's tabs. Whatever else the click hit is shown in
- * an extra "Kaartlagen" tab, with those layers' own templates.
+ * an "Op deze plek" tab, with those layers' own templates; that tab comes first
+ * and is open by default.
  *
  * The same modal shell as the metainfo window, rather than the draggable Details
  * popup: it is wide, holds tabs, and is read rather than glanced at.
@@ -121,7 +122,7 @@ export function LocationInfoDialog(props: LocationInfoDialogProps): JSX.Element 
 
   const tabs = createMemo<Tab[]>(() => {
     const list: Tab[] = (rendered()?.tabs ?? []).map(({ id, label, icon }) => ({ id, label, icon }));
-    if (others()) list.push({ id: RESERVED_TAB_ID, label: "Kaartlagen", icon: "layers" });
+    if (others()) list.unshift({ id: RESERVED_TAB_ID, label: "Op deze plek", icon: "layers" });
     return list;
   });
 

@@ -90,16 +90,18 @@ describe("LocationInfoDialog", () => {
     expect(document.querySelector('[data-testid="streetview"]')).toBeNull();
   });
 
-  it("switches tabs and shows the other layers under Kaartlagen", async () => {
+  it("switches tabs and shows the other layers under Op deze plek", async () => {
     setup({ others: true, streetView: true });
-    await vi.waitFor(() => expect(tabLabels()).toEqual(["Gebouw", "Bewoners", "layersKaartlagen"]));
+    await vi.waitFor(() => expect(tabLabels()).toEqual(["layersOp deze plek", "Gebouw", "Bewoners"]));
     expect(document.querySelector('[data-testid="streetview"]')).toBeTruthy();
-
-    fireEvent.click(document.querySelectorAll('button[role="tab"]')[1]);
-    expect(document.querySelector(".oosr")?.textContent).toBe("3");
+    // Op deze plek is first, so it is the tab that opens.
+    await vi.waitFor(() => expect(document.body.textContent).toContain("Dokter De Boer"));
 
     fireEvent.click(document.querySelectorAll('button[role="tab"]')[2]);
-    await vi.waitFor(() => expect(document.body.textContent).toContain("Dokter De Boer"));
+    expect(document.querySelector(".oosr")?.textContent).toBe("3");
+
+    fireEvent.click(document.querySelectorAll('button[role="tab"]')[1]);
+    expect(document.querySelector(".bouwjaar")?.textContent).toBe("1970-1980");
   });
 
   it("refuses a row whose key does not match the clicked feature", async () => {
