@@ -553,13 +553,6 @@
         "expanded": true,
         "children": [
           {
-            "id": "zorg_ouderenzorg_lb_2026",
-            "color": "#8C54D6",
-            "label": "Ouderenzorg",
-            "a": false,
-            "b": false
-          },
-          {
             "id": "zorg_intramuraal_lb_2026",
             "color": "#8C54D6",
             "label": "Ouderen intramuraal/zorgwoningen",
